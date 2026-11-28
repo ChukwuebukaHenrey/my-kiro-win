@@ -8,3 +8,8 @@ coverage/
 packages/*/generated/
 apps/*/generated/
 .vercel
+.git.ignore
+docs/HANDOFF.md
+docs/README.md
+docs/read as soon as you finish kiro agent.txt
+docs/ui-illustration-builder.txt

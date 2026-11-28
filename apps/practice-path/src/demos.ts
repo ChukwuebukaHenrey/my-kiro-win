@@ -2,6 +2,7 @@
 // validated in the browser before playback. No React.
 
 import fractions from '../../../activities/practice-fractions.json';
+import photosynthesis from '../../../activities/practice-photosynthesis.json';
 
 export interface DemoEntry {
   /** Equals the manifest's `activityId`. */
@@ -14,6 +15,7 @@ export interface DemoEntry {
 
 export const DEMOS: readonly DemoEntry[] = Object.freeze([
   Object.freeze({ id: 'practice-fractions', title: 'Fractions and percentages', json: fractions }),
+  Object.freeze({ id: 'practice-photosynthesis', title: 'Photosynthesis basics', json: photosynthesis }),
 ]);
 
 const BY_ID: ReadonlyMap<string, DemoEntry> = new Map(DEMOS.map((demo) => [demo.id, demo]));

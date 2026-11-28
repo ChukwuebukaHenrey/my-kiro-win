@@ -235,3 +235,10 @@ Kiro features: Followed steering and the existing create-app spec; fast-check Pr
 Spec: none (Brief §5)
 Configuration: `.kiro/agents/activity-author.json` follows the Kiro custom-agent configuration reference: read and write tools only, writes allowed only to new `activities/*.json` files (fixtures and the demo manifests excluded), shell and web denied, and the activity-authoring, product and security steering files plus the demo manifests loaded as resources.
 Kiro trial: Pending. The validate hook (H1) is intended to check generated manifests.
+
+## 2026-11-28 — activity-author instructions tested
+
+Spec: none (Brief §5 custom agent)
+Trial: Used the prompt and permissions from `.kiro/agents/activity-author.json` to draft a six-question Practice Path lesson on photosynthesis from six supplied facts. The trial used the steering files and the fractions demo and produced only `activities/practice-photosynthesis.json` (intro, six `recall` questions, `reviewQueue`, `masterySummary`). No shell commands ran during the trial.
+Caught by: `git status` showed that one new file and nothing else; `pnpm validate activities/practice-photosynthesis.json` printed PASS on the first run; the answers and explanations were then read against the six given facts by hand, because the validator does not check facts. The validate CLI test lists the demo manifests by name and needed one more line.
+Fix: Added the file to the expected list in `tools/validate/test/run.test.ts`, and added the lesson to Practice Path as its second demo (`src/demos.ts`, with a route test).

@@ -2,7 +2,7 @@
 // Requirements 18.3–18.9, 18.11–18.16). `App` has no `demos` prop, so the invalid-manifest and
 // lesson-ended cases render `PlayDemoRoute` with a test-only demo list inside the same `Routes` shape.
 // These tests are evidence for the cases listed, not a proof of correctness.
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -117,6 +117,16 @@ describe('routes (Requirement 18.3)', () => {
     renderApp('/', null);
     expect(screen.getByText(STORAGE_NOTE)).toBeTruthy();
     expectFooter();
+  });
+
+  it('/ links the second lesson, and /play/demo/practice-photosynthesis plays it from intro', () => {
+    renderApp('/');
+    const link = screen.getByRole('link', { name: 'Photosynthesis basics' });
+    expect(link.getAttribute('href')).toBe('/play/demo/practice-photosynthesis');
+    cleanup();
+    const { container } = renderApp('/play/demo/practice-photosynthesis');
+    expect(screen.getByRole('heading', { level: 1, name: 'Photosynthesis basics' })).toBeTruthy();
+    expect(nodeId(container)).toBe('intro');
   });
 
   it('/play/demo/practice-fractions shows the player at intro (Requirement 18.4)', () => {
