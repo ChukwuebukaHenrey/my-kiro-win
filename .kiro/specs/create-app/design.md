@@ -52,7 +52,8 @@ Root `package.json` `codegen` script becomes `node --experimental-strip-types to
 ### C1 name.ts
 
 ```ts
-export const RESERVED_NAMES: readonly string[] = ['core', 'shop-challenge', 'practice-path'];
+export const RESERVED_NAMES: readonly string[] = ['core', 'shop-challenge', 'practice-path',
+  'node-types', 'runtime', 'schema', 'storage', 'ui', 'link', 'lint', 'validate', 'create-app'];
 export function isValidName(name: string): boolean; // regex + length 2..31 + not reserved
 export interface Placeholders { id: string; pkg: string; title: string; className: string; }
 export function derive(name: string): Placeholders;

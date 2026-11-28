@@ -1,6 +1,11 @@
 // App name rule (Req 1.1) and placeholder values (design D3).
 
-export const RESERVED_NAMES: readonly string[] = ['core', 'shop-challenge', 'practice-path'];
+export const RESERVED_NAMES: readonly string[] = [
+  // The core profile and the existing apps.
+  'core', 'shop-challenge', 'practice-path',
+  // Workspace package names: `@dreame/<name>` must not clash with a package that already exists.
+  'node-types', 'runtime', 'schema', 'storage', 'ui', 'link', 'lint', 'validate', 'create-app',
+];
 
 const NAME_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const MIN_LENGTH = 2;

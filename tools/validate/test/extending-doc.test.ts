@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { coreNodeTypes } from '@dreame/node-types';
 import { shopNodeTypes } from '@dreame/shop-challenge/node-types';
 import { practiceNodeTypes } from '@dreame/practice-path/node-types';
+import { RESERVED_NAMES } from '../../create-app/src/name.ts';
+import { NEXT_STEPS } from '../../create-app/src/next-steps.ts';
 
 // Structure check of `EXTENDING.md` (Requirements 15.8, 16.1-16.4; shop-challenge 19.4, 19.5;
 // practice-path 23.4, 23.5).
@@ -64,8 +66,20 @@ describe('EXTENDING.md (Requirements 15.8, 16.1-16.4, 19.4, 19.5, 23.4, 23.5)', 
     expect(lines[0]).toBe('# Extending DREAME');
   });
 
-  it('has exactly one ## heading, "## Node types"', () => {
-    expect(lines.filter((line) => line.startsWith('## '))).toEqual(['## Node types']);
+  it('has the ## headings "## Node types" then "## Create a new app"', () => {
+    expect(lines.filter((line) => line.startsWith('## '))).toEqual(['## Node types', '## Create a new app']);
+  });
+
+  // create-app Requirements 9.1, 9.2: the section gives the command, the name rule and every Next_Steps line.
+  it('## Create a new app gives the command, the name rule and the Next_Steps', () => {
+    const start = lines.indexOf('## Create a new app');
+    expect(start).toBeGreaterThan(lines.indexOf('## Node types'));
+    const section = lines.slice(start + 1).join('\n');
+    expect(section).toContain('`pnpm create-app <name>`');
+    expect(section).toContain('`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`');
+    expect(section).toContain('2 to 31 characters');
+    for (const name of RESERVED_NAMES) expect(section, name).toContain(`\`${name}\``);
+    for (const step of NEXT_STEPS('quiz-sprint')) expect(section, step).toContain(step);
   });
 
   it('has one ### section per core node type, then per shop-challenge and practice-path app node type', () => {

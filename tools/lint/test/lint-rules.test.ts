@@ -138,4 +138,32 @@ describe('dependency-cruiser Boundary_Rules', () => {
     },
     TIMEOUT,
   );
+
+  // create-app Requirement 5.2 (design D5): the rule covers the node types and profile of any app folder.
+  it(
+    'reports react-free-no-ui for a new app whose profile or node types import react',
+    async () => {
+      const root = join(tmpRoot, 'new-app-case');
+      const srcDir = join(root, 'apps', 'new-app', 'src');
+      mkdirSync(join(srcDir, 'node-types'), { recursive: true });
+      const sample = "import { useState } from 'react';\nexport const x = useState;\n";
+      writeFileSync(join(srcDir, 'profile.ts'), sample, 'utf8');
+      writeFileSync(join(srcDir, 'node-types', 'index.ts'), sample, 'utf8');
+      writeFileSync(join(srcDir, 'view.ts'), sample, 'utf8');
+
+      const result = await cruise(['apps'], cruiseOptions(root));
+      const output = result.output;
+      if (typeof output === 'string') throw new Error('expected a cruise result object');
+
+      expect(output.summary.totalCruised).toBeGreaterThan(0);
+      const violations = output.summary.violations
+        .map((v) => ({ from: v.from, rule: v.rule.name }))
+        .sort((a, b) => a.from.localeCompare(b.from));
+      expect(violations).toEqual([
+        { from: 'apps/new-app/src/node-types/index.ts', rule: 'react-free-no-ui' },
+        { from: 'apps/new-app/src/profile.ts', rule: 'react-free-no-ui' },
+      ]);
+    },
+    TIMEOUT,
+  );
 });

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "profile": "quiz-sprint",
+  "activityId": "quiz-sprint-sample",
+  "version": 1,
+  "requires": { "content": 1, "choice": 1, "outcome": 1 },
+  "entryNodeId": "intro",
+  "fallbackOutcomeId": "review",
+  "limits": { "maxNodes": 10, "maxTransitions": 10 },
+  "variables": [{ "id": "score", "type": "number", "initial": 0 }],
+  "nodes": [
+    {
+      "id": "intro",
+      "type": "content",
+      "config": {
+        "title": "Water cycle sprint",
+        "body": "Three quick questions about the water cycle. Get two or more right and you are ready for the next topic.",
+        "continueLabel": "Start"
+      },
+      "edges": [{ "to": "q1" }]
+    },
+    {
+      "id": "q1",
+      "type": "choice",
+      "config": {
+        "prompt": "What is it called when liquid water turns into water vapour?",
+        "options": [
+          { "id": "evaporation", "label": "Evaporation", "effects": [{ "op": "add", "var": "score", "value": 1 }] },
+          { "id": "condensation", "label": "Condensation" },
+          { "id": "freezing", "label": "Freezing" }
+        ],
+        "shuffle": true
+      },
+      "edges": [{ "to": "q2" }]
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "config": {
+        "prompt": "Clouds form when water vapour cools and turns back into tiny drops. What is this step called?",
+        "options": [
+          { "id": "evaporation", "label": "Evaporation" },
+          { "id": "condensation", "label": "Condensation", "effects": [{ "op": "add", "var": "score", "value": 1 }] },
+          { "id": "melting", "label": "Melting" }
+        ],
+        "shuffle": true
+      },
+      "edges": [{ "to": "q3" }]
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "config": {
+        "prompt": "Rain, snow and hail falling from clouds are all kinds of what?",
+        "options": [
+          { "id": "runoff", "label": "Run-off" },
+          { "id": "transpiration", "label": "Transpiration" },
+          { "id": "precipitation", "label": "Precipitation", "effects": [{ "op": "add", "var": "score", "value": 1 }] }
+        ],
+        "shuffle": true
+      },
+      "edges": [
+        { "to": "ready", "when": { "op": "gte", "ref": { "var": "score" }, "value": 2 } },
+        { "to": "review" }
+      ]
+    },
+    {
+      "id": "ready",
+      "type": "outcome",
+      "config": {
+        "title": "Ready for the next topic",
+        "body": "You got at least two of three right. The water cycle is evaporation, condensation, precipitation and collection."
+      },
+      "edges": []
+    },
+    {
+      "id": "review",
+      "type": "outcome",
+      "config": {
+        "title": "Worth another look",
+        "body": "Read the water cycle notes once more, then try the sprint again: evaporation, condensation, precipitation and collection."
+      },
+      "edges": []
+    }
+  ],
+  "theme": "default"
+}

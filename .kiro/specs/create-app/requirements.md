@@ -15,7 +15,7 @@ Plan Day 10, outsider-review priority 1 (Brief A4). This spec adds a scaffold, `
 - **Next_Steps**: the ordered list of hand steps the Scaffold prints after writing, exported as a constant from `tools/create-app/src/`.
 - **Third_App**: `apps/quiz-sprint`, created with the Scaffold.
 - **Shared_Foundation_Test**: `tools/validate/test/shared-foundation.test.ts`.
-- **Reserved_Names**: `core`, `shop-challenge` and `practice-path`.
+- **Reserved_Names**: `core`, `shop-challenge` and `practice-path`, and the existing workspace package names `node-types`, `runtime`, `schema`, `storage`, `ui`, `link`, `lint`, `validate` and `create-app`, so that `@dreame/<App_Name>` never clashes with a workspace package.
 
 ## Requirements
 
