@@ -6,7 +6,8 @@
   "engines": { "node": "22.x" },
   "exports": {
     "./profile": "./src/profile.ts",
-    "./node-types": "./src/node-types/index.ts"
+    "./node-types": "./src/node-types/index.ts",
+    "./views": "./src/views/registry.ts"
   },
   "scripts": {
     "codegen": "node --experimental-strip-types scripts/codegen.ts",

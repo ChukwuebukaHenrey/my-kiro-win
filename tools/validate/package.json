@@ -6,7 +6,12 @@
   "dependencies": {
     "@dreame/node-types": "workspace:*",
     "@dreame/practice-path": "workspace:*",
+    "@dreame/quiz-sprint": "workspace:*",
     "@dreame/schema": "workspace:*",
     "@dreame/shop-challenge": "workspace:*"
+  },
+  "devDependencies": {
+    "@dreame/runtime": "workspace:*",
+    "@dreame/ui": "workspace:*"
   }
 }

@@ -39,60 +39,60 @@ These apply to every task (mirrors `.kiro/specs/practice-path/tasks.md`).
     - Model fit: cheaper model (verify-only).
     - Verify: `(Get-ChildItem -Recurse -File tools/create-app/template | Where-Object { $_.Extension -ne '.tmpl' }).Count` prints `0`; `Select-String -Path tools/create-app/template/* -Pattern 'innerHTML|dangerouslySetInnerHTML|eval\(|new Function'` prints nothing
 
-- [ ] 3. Planner and property test
-  - [-] 3.1 Write `src/plan.ts` (`planFiles`, `PlannedFile`, `PlanResult`): list the template, map `__APP_ID__` paths, render placeholders, assert no `__APP_` remains, reject invalid names
+- [x] 3. Planner and property test
+  - [x] 3.1 Write `src/plan.ts` (`planFiles`, `PlannedFile`, `PlanResult`): list the template, map `__APP_ID__` paths, render placeholders, assert no `__APP_` remains, reject invalid names
     - Design: C2, D2. _Requirements: 1.1, 2.4, 3.1, 3.3_
     - Model fit: stronger model (core shared logic).
-  - [ ] 3.2 Write `test/plan.property.test.ts` — **Property 1: The planner obeys the name rule, write scope and placeholder rule**
+  - [x] 3.2 Write `test/plan.property.test.ts` — **Property 1: The planner obeys the name rule, write scope and placeholder rule**
     - **Validates: Requirements 1.1, 2.4, 3.1**
     - Model fit: stronger model (property test for a shared package).
     - Verify: `pnpm exec vitest run tools/create-app/test/plan.property.test.ts; $LASTEXITCODE`
 
-- [ ] 4. CLI shell and wiring to root scripts
-  - [ ] 4.1 Write `src/next-steps.ts` (`NEXT_STEPS`), `src/run.ts` (`run`, `CliIo`: checks, existence, write, print) and `src/cli.ts` (real `CliIo` over `node:fs`/`node:path`/`process`, `--root`); add the root `create-app` script and point the root `codegen` script at `codegen-all.ts`
+- [x] 4. CLI shell and wiring to root scripts
+  - [x] 4.1 Write `src/next-steps.ts` (`NEXT_STEPS`), `src/run.ts` (`run`, `CliIo`: checks, existence, write, print) and `src/cli.ts` (real `CliIo` over `node:fs`/`node:path`/`process`, `--root`); add the root `create-app` script and point the root `codegen` script at `codegen-all.ts`
     - Design: C3, D2, D6; edit root `package.json` only. _Requirements: 3.1, 3.2, 3.3, 4.1, 4.2, 10.1_
     - Model fit: stronger model (shared tool + root script).
-  - [ ] 4.2 Write `src/codegen-all.ts` (node-types then each `apps/*` with a `codegen` script) and `test/run.test.ts` (rejections, existing-path refusal, success in a temp Root, UTF-8/no-BOM/LF bytes, output and next-steps lines, import scan)
+  - [x] 4.2 Write `src/codegen-all.ts` (node-types then each `apps/*` with a `codegen` script) and `test/run.test.ts` (rejections, existing-path refusal, success in a temp Root, UTF-8/no-BOM/LF bytes, output and next-steps lines, import scan)
     - Design: C4, D4. _Requirements: 1.2, 1.3, 3.1, 3.3, 4.1, 4.2, 5.1, 10.1_
     - Model fit: stronger model (discovery script + CLI tests).
     - Verify: `pnpm codegen; $LASTEXITCODE` prints `0` (discovers all apps); `pnpm exec vitest run tools/create-app/test/run.test.ts; $LASTEXITCODE`
 
-- [ ] 5. Generalise the lint rule
-  - [ ] 5.1 Change the `react-free-no-ui` `from` path in `tools/lint/src/depcruise-rules.ts` to match `apps/[^/]+/src/node-types/` and `apps/[^/]+/src/profile.ts`, keeping `practice-path`'s `progress`/`share`; update `tools/lint/test/lint-rules.test.ts` to cover a new app folder
+- [x] 5. Generalise the lint rule
+  - [x] 5.1 Change the `react-free-no-ui` `from` path in `tools/lint/src/depcruise-rules.ts` to match `apps/[^/]+/src/node-types/` and `apps/[^/]+/src/profile.ts`, keeping `practice-path`'s `progress`/`share`; update `tools/lint/test/lint-rules.test.ts` to cover a new app folder
     - Design: D5. _Requirements: 5.2_
     - Model fit: stronger model (shared lint rule).
     - Verify: `pnpm exec vitest run tools/lint/test/lint-rules.test.ts; $LASTEXITCODE`
 
-- [ ] 6. Checkpoint — Scaffold ready
+- [x] 6. Checkpoint — Scaffold ready
   - Ensure all tests pass, ask the user if questions arise.
   - Model fit: cheaper model (checkpoint run).
 
-- [ ] 7. Create the third app with the Scaffold
-  - [ ] 7.1 Run `pnpm create-app quiz-sprint`, then apply the three printed Next_Steps edits by hand (`tools/validate/package.json` dep, `tools/validate/src/run.ts` import + `PROFILES` entry, the Shared_Foundation_Test import + entry) and edit `activities/quiz-sprint-sample.json` to the three-question score quiz of D8; record the Scaffold wall time, files/lines written, and files/lines changed by hand
+- [x] 7. Create the third app with the Scaffold
+  - [x] 7.1 Run `pnpm create-app quiz-sprint`, then apply the three printed Next_Steps edits by hand (`tools/validate/package.json` dep, `tools/validate/src/run.ts` import + `PROFILES` entry, the Shared_Foundation_Test import + entry) and edit `activities/quiz-sprint-sample.json` to the three-question score quiz of D8; record the Scaffold wall time, files/lines written, and files/lines changed by hand
     - Design: D6, D8, C5. _Requirements: 6.1, 6.2, 7.1_
     - Model fit: stronger model (runs the tool, applies edits, needs judgement on any failure).
     - Verify: `pnpm codegen; $LASTEXITCODE` prints `0`; `pnpm exec vitest run tools/validate/test/run.test.ts; $LASTEXITCODE`
 
-- [ ] 8. Shared-foundation test
-  - [ ] 8.1 Write `tools/validate/test/shared-foundation.test.ts`: for each profile in `PROFILES`, assert the `content`/`choice`/`outcome` node-type objects are identical to `coreNodeTypes`; for each app `./views`, assert the core Render components are identical to `@dreame/ui`'s; replay one fixed core manifest through each profile and assert equal final status and outcome. Add a comment that this is evidence for the properties tested, not a universal proof
+- [x] 8. Shared-foundation test
+  - [x] 8.1 Write `tools/validate/test/shared-foundation.test.ts`: for each profile in `PROFILES`, assert the `content`/`choice`/`outcome` node-type objects are identical to `coreNodeTypes`; for each app `./views`, assert the core Render components are identical to `@dreame/ui`'s; replay one fixed core manifest through each profile and assert equal final status and outcome. Add a comment that this is evidence for the properties tested, not a universal proof
     - Design: C5, D10. _Requirements: 8.1, 8.2, 8.3, 5.3_
     - Model fit: stronger model (shared test touching runtime and all apps).
     - Verify: `pnpm codegen; $LASTEXITCODE` prints `0`; `pnpm exec vitest run tools/validate/test/shared-foundation.test.ts; $LASTEXITCODE`
 
-- [ ] 9. EXTENDING.md section
-  - [ ] 9.1 Add a `## Create a new app` section to `EXTENDING.md` after `## Node types` with the command, the name rule and the Next_Steps; extend `tools/validate/test/extending-doc.test.ts` to check the section holds the command and each Next_Steps line
+- [x] 9. EXTENDING.md section
+  - [x] 9.1 Add a `## Create a new app` section to `EXTENDING.md` after `## Node types` with the command, the name rule and the Next_Steps; extend `tools/validate/test/extending-doc.test.ts` to check the section holds the command and each Next_Steps line
     - Design: C3 NEXT_STEPS. _Requirements: 9.1, 9.2_
     - Model fit: cheaper model (doc text from given facts + one test edit).
     - Verify: `pnpm exec vitest run tools/validate/test/extending-doc.test.ts tools/validate/test/repo-text.test.ts; $LASTEXITCODE`
 
-- [ ] 10. Measure effort and record the log
-  - [ ] 10.1 Build the third app and record wall time; write the `KIRO_LOG.md` entry with the Scaffold wall time, files/lines written, files/lines changed by hand and every manual fix
+- [x] 10. Measure effort and record the log
+  - [x] 10.1 Build the third app and record wall time; write the `KIRO_LOG.md` entry with the Scaffold wall time, files/lines written, files/lines changed by hand and every manual fix
     - Design: D9. _Requirements: 6.3, 7.1, 7.2_
     - Model fit: cheaper model (timing run + log text from recorded facts).
     - Verify: `pnpm --filter @dreame/quiz-sprint run build; $LASTEXITCODE` prints `0`
 
-- [ ] 11. Final checkpoint — full check
-  - [ ] 11.1 Run one full `pnpm check`
+- [x] 11. Final checkpoint — full check
+  - [x] 11.1 Run one full `pnpm check`
     - _Requirements: 6.3, 10.2_
     - Model fit: cheaper model (one long verify-only run; 600,000 ms).
     - Verify: `pnpm check; $LASTEXITCODE` prints `0`

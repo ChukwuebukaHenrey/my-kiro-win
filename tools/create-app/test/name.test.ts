@@ -35,7 +35,10 @@ describe('isValidName', () => {
   });
 
   it('rejects each reserved name', () => {
-    expect(RESERVED_NAMES).toEqual(['core', 'shop-challenge', 'practice-path']);
+    expect(RESERVED_NAMES).toEqual([
+      'core', 'shop-challenge', 'practice-path',
+      'node-types', 'runtime', 'schema', 'storage', 'ui', 'link', 'lint', 'validate', 'create-app',
+    ]);
     for (const name of RESERVED_NAMES) {
       expect(isValidName(name), name).toBe(false);
     }

@@ -49,3 +49,24 @@
 - Node type: `apps/practice-path/src/node-types/masterySummary.ts` (`masterySummaryNodeType`, profile `practice-path`)
 - View: `apps/practice-path/src/views/MasterySummaryNodeView.tsx`
 - Tests: `apps/practice-path/test/masterySummary.test.ts`, `apps/practice-path/test/masterySummary.property.test.ts`
+
+## Create a new app
+
+Run `pnpm create-app <name>` from the repository root. It writes a Vite + React app to `apps/<name>/` that uses the shared `content`, `choice` and `outcome` node types and views, plus a sample activity at `activities/<name>-sample.json`. It writes nothing else; if either path already exists, it stops and writes nothing.
+
+The name must match `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`, be 2 to 31 characters long, and not be `core`, an existing app (`shop-challenge`, `practice-path`) or a workspace package name (`node-types`, `runtime`, `schema`, `storage`, `ui`, `link`, `lint`, `validate`, `create-app`).
+
+`pnpm codegen` and the lint rules find the new app by its folder. Three shared files still name each app, so the Scaffold prints the exact lines to add. For `pnpm create-app quiz-sprint` it prints:
+
+```text
+1. In tools/validate/package.json "dependencies", add: "@dreame/quiz-sprint": "workspace:*",
+2. In tools/validate/src/run.ts, add the import: import { appProfile as quizSprintProfile } from '@dreame/quiz-sprint/profile';
+   and add to PROFILES: 'quiz-sprint': quizSprintProfile,
+3. In tools/validate/test/shared-foundation.test.ts, add the import: import { appViews as quizSprintViews } from '@dreame/quiz-sprint/views';
+   and add to APP_VIEWS: ['quiz-sprint', quizSprintViews],
+4. Run: pnpm install
+5. Run: pnpm check
+6. Run: pnpm --filter @dreame/quiz-sprint run build
+```
+
+To add an app-specific node type, follow `.kiro/steering/new-node-type.md` and add a `### <type>` entry under "Node types" above.
