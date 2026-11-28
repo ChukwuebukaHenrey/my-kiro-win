@@ -2,6 +2,7 @@
 
 > Entries from Days 2–4 on use the entry template in §6 of `docs/Kiro_Setup_and_Operating_Playbook.md`.
 > The Day 1 entry was written before that playbook was in the workspace and keeps its original format.
+> See [How Kiro was used](README.md#how-kiro-was-used) for development credits.
 
 ## 2026-11-18 — Day 1
 
@@ -195,3 +196,42 @@ Kiro did: Ran spec tasks in order from the task list.
 Caught by: Checkpoint tasks were not in the task dependency graph, so the task list with status ready skipped them.
 Fix: Each checkpoint is run by hand after reading it with `task_get`; the practice-path `tasks.md` records this in Requirement 24.16.
 Kiro features: Spec tasks.
+
+## 2026-11-26 — practice-path spec done
+
+Spec: `practice-path`
+Kiro did: Built `@dreame/practice-path` with the `recall`, `reviewQueue` and `masterySummary` node types, `packages/storage`, progress export, import and clear, and the tutor share link; tasks 1–24 landed in `e97170f` and tasks 25–27 in `6649f34`, and the app is live at https://my-kiro-win-practice-path.vercel.app/.
+Caught by: Property 16 (second-merge idempotence) failed at seed -408745390, because trimming the oldest records changes the union; the user found that the lesson page had no way back to the landing page, where export lives.
+Fix: Requirement 13.9 and Property 16 were narrowed to the case where the untrimmed union fits both caps; a "Back to home" link was added above the player and after "Practice again" (`6649f34`).
+Kiro features: Spec workflow and tasks, steering, agent hooks, sub-agent task runs, fast-check property tests.
+
+## 2026-11-27 — Shared UI visual pass
+
+Spec: none (UI polish)
+Work completed: The shared theme tokens and `components.css`, the app CSS and the create-app template were restyled in `f654af5`.
+Caught by: `pnpm check` as the pre-commit hook, and the contrast tests in `packages/ui/test/tokens.test.ts`.
+Fix: None needed.
+Kiro features: Followed `.kiro/steering/*.md`; no Kiro hook ran.
+
+## 2026-11-28 — activity-check spec: the Check page
+
+Spec: `activity-check` (written in the Kiro spec format)
+Work completed: The `/check` page in Practice Path validates pasted JSON with the existing precompiled validator, shows each diagnostic with its JSON path, line and column, selects the value in the editor, and plays the activity once it passes. Five broken examples: the answer-key fixture, an edge to a missing node, a loop, an `http:` tutor link and invalid JSON.
+Caught by: (1) the practice-path privacy scan failed, because it allows no textarea in the app; (2) in Chrome, "Show in editor" selected the value but left the textarea scrolled to the end; (3) a locator test expected `null` for `[1,` at `/0`, which the requirement ("valid JSON up to that value") does not ask for.
+Fix: (1) the scan allows exactly one textarea, in `src/app/CheckActivityView.tsx`, and keeps its storage and network patterns for that file (activity-check Requirement 1.3); (2) the page scrolls the textarea to the line by hand; (3) the test was corrected. Practice Path JS grew from 134,722 to 139,044 gzip bytes (limit 153,600).
+Kiro features: Followed steering and the spec format; fast-check properties for the locator; no Kiro hook ran.
+
+## 2026-11-28 — create-app done: a third app in 1.4 s, plus hand edits
+
+Spec: `create-app / tasks 3–12`
+Kiro did: Tasks 1–2 were completed in Kiro (`d67877d`).
+Work completed: Added the planner, the CLI (`pnpm create-app <name>`), folder-based discovery for the root `pnpm codegen`, the generalised `react-free-no-ui` lint rule, `./views` exports, the shared-foundation test and the EXTENDING.md section, then built `apps/quiz-sprint` with the Scaffold.
+Caught by: The handoff listed an open bug: the name rule allowed `ui`, `runtime` and other workspace package names, so `@dreame/<name>` could clash. Measured run: `pnpm create-app quiz-sprint` took 1,380 ms wall time and wrote 22 files, 670 lines. Hand edits afterwards: 1 line in `tools/validate/package.json` and 2 lines in `tools/validate/src/run.ts` (both printed by the Scaffold), the sample rewritten as the three-question score quiz (95 lines), and one fix the Scaffold did not print: `tools/validate/test/run.test.ts` lists the demo manifests by name and needed 1 more line. One-time work for the first new app: the shared-foundation test (new file) and two workspace dev dependencies for it. `pnpm --filter @dreame/quiz-sprint run build` took 14.8 s, 123,666 gzip bytes of JS.
+Fix: `RESERVED_NAMES` now also holds `node-types`, `runtime`, `schema`, `storage`, `ui`, `link`, `lint`, `validate` and `create-app`; the unprinted test edit is listed in ROADMAP.md.
+Kiro features: Followed steering and the existing create-app spec; fast-check Property 1 for the planner; no Kiro hook ran.
+
+## 2026-11-28 — activity-author custom agent config
+
+Spec: none (Brief §5)
+Configuration: `.kiro/agents/activity-author.json` follows the Kiro custom-agent configuration reference: read and write tools only, writes allowed only to new `activities/*.json` files (fixtures and the demo manifests excluded), shell and web denied, and the activity-authoring, product and security steering files plus the demo manifests loaded as resources.
+Kiro trial: Pending. The validate hook (H1) is intended to check generated manifests.

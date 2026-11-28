@@ -25,4 +25,4 @@ Pure modules first (Locator, examples, stage labels) with their tests, then the 
     - _Requirements: 6.2, 6.3_
     - Verify: `pnpm --filter @dreame/practice-path run build; $LASTEXITCODE`; `pnpm check; $LASTEXITCODE`
 
-- [ ] 4. Commit checkpoint (ask the user first; stage by explicit path)
+- [x] 4. Commit checkpoint (ask the user first; stage by explicit path)

@@ -97,7 +97,7 @@ These apply to every task (mirrors `.kiro/specs/practice-path/tasks.md`).
     - Model fit: cheaper model (one long verify-only run; 600,000 ms).
     - Verify: `pnpm check; $LASTEXITCODE` prints `0`
 
-- [ ] 12. Commit checkpoint
+- [x] 12. Commit checkpoint
   - Ask the user before committing. If approved, stage only this spec's new/changed tracked files (the `tools/create-app` sources and template, `apps/quiz-sprint` sources, `activities/quiz-sprint-sample.json`, the edited shared files, `EXTENDING.md`, `KIRO_LOG.md`) by explicit path — never `git add .`, never the five untracked files, never `generated`/`dist`. Then ask whether to push, reporting `git rev-list --count origin/main..HEAD; $LASTEXITCODE` first.
   - Model fit: cheaper model (approved git steps).
 
