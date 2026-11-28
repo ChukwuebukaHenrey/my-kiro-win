@@ -7,6 +7,9 @@ import { describe, expect, it } from 'vitest';
 // apps/practice-path/src sends data off the device, names browser storage, renders a form field
 // other than a radio or file input, sets an inline style attribute, or renders an anchor without
 // an https href, target="_blank" and rel="noopener noreferrer".
+// One exception: the Check_Page Editor (activity-check Requirement 1.3) is a textarea for
+// manifest text that is kept in React state only, never stored or sent. The exception is
+// limited to one textarea in that one file; the storage and network patterns still apply to it.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const APP_SRC = join(ROOT, 'apps', 'practice-path', 'src');
@@ -24,6 +27,9 @@ const TEXTAREA = 'text' + 'area';
 const SELECT = 'sel' + 'ect';
 const STYLE = 'sty' + 'le';
 const HTTPS = 'htt' + 'ps://';
+/** The only file allowed one textarea (the Check_Page Editor), path relative to the app `src`. */
+const EDITOR_FILE = 'app/CheckActivityView.tsx';
+const TEXTAREA_LABEL = '<' + TEXTAREA;
 
 const FORBIDDEN: readonly { label: string; re: RegExp }[] = [
   { label: FETCH + '(', re: new RegExp('\\b' + FETCH + '\\s*\\(') },
@@ -176,7 +182,15 @@ describe('practice-path privacy scan (Req 19.1, 19.2, 19.3, 19.5, 19.6)', () => 
     expect(countMatching(join('views', 'RecallNodeView.tsx'), INPUT_TAG, RADIO_TYPE)).toBeGreaterThan(0);
     expect(countMatching(join('app', 'ProgressControls.tsx'), INPUT_TAG, FILE_TYPE)).toBeGreaterThan(0);
     expect(countMatching(join('app', 'Footer.tsx'), ANCHOR_TAG)).toBe(3);
-    const hits = files.flatMap((file) => scan(readFileSync(file, 'utf8')).map((hit) => `${rel(file)}:${hit}`));
+    const hits = files.flatMap((file) => {
+      const found = scan(readFileSync(file, 'utf8'));
+      const isEditor = relative(APP_SRC, file).split(sep).join('/') === EDITOR_FILE;
+      if (!isEditor) return found.map((hit) => `${rel(file)}:${hit}`);
+      // The Editor's one textarea is allowed; a second one, or any other finding, is not.
+      const textareas = found.filter((hit) => hit.endsWith(` ${TEXTAREA_LABEL}`));
+      expect(textareas.length, `${EDITOR_FILE} textareas`).toBe(1);
+      return found.filter((hit) => !hit.endsWith(` ${TEXTAREA_LABEL}`)).map((hit) => `${rel(file)}:${hit}`);
+    });
     expect(hits).toEqual([]);
   });
 });

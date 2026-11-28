@@ -447,3 +447,116 @@
     padding: var(--dr-space-4) var(--dr-space-3);
   }
 }
+
+/* Header navigation link (activity-check Requirement 6.1). */
+.pp-header {
+  justify-content: space-between;
+  gap: var(--dr-space-4);
+}
+
+.pp-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dr-touch-target-min);
+  color: var(--dr-color-accent-strong);
+  font-weight: var(--dr-font-weight-bold);
+}
+
+/* Check_Page (activity-check design C3). */
+.pp-check {
+  gap: var(--dr-space-4);
+}
+
+.pp-editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20rem;
+  padding: var(--dr-space-3);
+  border: 2px solid var(--dr-color-border);
+  border-radius: var(--dr-radius-md);
+  background-color: var(--dr-color-bg);
+  color: var(--dr-color-text);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: var(--dr-font-size-sm);
+  line-height: var(--dr-line-height);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.pp-editor:focus-visible {
+  outline: var(--dr-focus-ring-width) solid var(--dr-focus-ring-color);
+  outline-offset: var(--dr-focus-ring-offset);
+}
+
+.pp-editor::selection {
+  background-color: var(--dr-color-danger-bg);
+  color: var(--dr-color-text);
+}
+
+.pp-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dr-space-2);
+}
+
+.pp-check-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dr-space-3);
+  padding: var(--dr-space-6);
+  border: 2px solid var(--dr-color-border-soft);
+  border-radius: var(--dr-radius-lg);
+  background-color: var(--dr-color-bg);
+}
+
+.pp-check-ok {
+  border-color: var(--dr-color-success);
+  background-color: var(--dr-color-success-bg);
+}
+
+.pp-check-failed {
+  border-color: var(--dr-color-danger);
+}
+
+.pp-diagnostics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-3);
+  width: 100%;
+  margin: 0;
+  padding-left: var(--dr-space-6);
+}
+
+.pp-diagnostic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dr-space-1);
+}
+
+.pp-diagnostic-message {
+  font-weight: var(--dr-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.pp-code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.pp-check-play {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-4);
+}
+
+.pp-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-2);
+  padding: var(--dr-space-6);
+  border: 1px solid var(--dr-color-border-soft);
+  border-radius: var(--dr-radius-lg);
+  background-color: var(--dr-color-bg);
+}

@@ -76,6 +76,13 @@ export function LandingView(): ReactNode {
         The toolkit checks activity definitions against documented structural and supported semantic rules before
         playback.
       </p>
+      <div className="pp-tool-card">
+        <h2 className="pp-section-title">For lesson creators</h2>
+        <p className="dr-note">
+          Paste a lesson&apos;s JSON, see each problem with its exact place in the file, then play it.
+        </p>
+        <Link to="/check">Check an activity</Link>
+      </div>
       <p className="pp-trust">No sign-up · No tracking · Open source</p>
       <div className="pp-progress-card">
         <h2 className="pp-section-title">Your progress</h2>
