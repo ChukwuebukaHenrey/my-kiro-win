@@ -236,8 +236,17 @@ Kiro features: Followed steering and the existing create-app spec; fast-check Pr
 
 Spec: none (Brief §5 custom agent)
 Agent: Claude Code (Claude Opus 5.5), not Kiro.
-Kiro did: Not run yet. `.kiro/agents/activity-author.json` follows the Kiro custom-agent configuration reference: read and write tools only, writes allowed only to new `activities/*.json` files (fixtures and the demo manifests excluded), shell and web denied, and the activity-authoring, product and security steering files plus the demo manifests loaded as resources.
+Kiro did: Not run in Kiro. `.kiro/agents/activity-author.json` follows the Kiro custom-agent configuration reference: read and write tools only, writes allowed only to new `activities/*.json` files (fixtures and the demo manifests excluded), shell and web denied, and the activity-authoring, product and security steering files plus the demo manifests loaded as resources.
 Caught by: Not yet; the validate hook (H1) is meant to check whatever the agent writes.
 Fix: Not run: no Kiro credits were left when it was written. If credits become available, run it once in the Kiro IDE and once in the CLI and record the result here.
 Kiro features: Custom agent (config only), steering as resources.
+
+## 2026-11-28 — activity-author instructions run as a Claude Code sub-agent
+
+Spec: none (Brief §5 custom agent)
+Agent: a Claude Code sub-agent (Sonnet 5.5) given the `prompt` and `permissions` of `.kiro/agents/activity-author.json`, as a stand-in for Kiro, which had no credits left. In Claude Code the file and shell limits were instructions to the sub-agent, not enforced by Kiro's permission rules.
+Kiro did: Nothing. The sub-agent was asked for a six-question Practice Path lesson on photosynthesis from six facts given in the request; it read the steering files and the fractions demo, and wrote only `activities/practice-photosynthesis.json` (intro, six `recall` questions, `reviewQueue`, `masterySummary`), with no commands run.
+Caught by: `git status` showed that one new file and nothing else; `pnpm validate activities/practice-photosynthesis.json` printed PASS on the first run; the answers and explanations were then read against the six given facts by hand, because the validator does not check facts. The validate CLI test lists the demo manifests by name and needed one more line.
+Fix: Added the file to the expected list in `tools/validate/test/run.test.ts`, and added the lesson to Practice Path as its second demo (`src/demos.ts`, with a route test).
+Kiro features: Custom agent config and steering, used as instructions outside Kiro.
 

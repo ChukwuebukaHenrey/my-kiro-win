@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "profile": "practice-path",
+  "activityId": "practice-photosynthesis",
+  "version": 1,
+  "requires": { "content": 1, "recall": 1, "reviewQueue": 1, "masterySummary": 1 },
+  "entryNodeId": "intro",
+  "fallbackOutcomeId": "result",
+  "limits": { "maxNodes": 12, "maxTransitions": 12 },
+  "variables": [],
+  "nodes": [
+    {
+      "id": "intro",
+      "type": "content",
+      "config": {
+        "title": "Photosynthesis basics",
+        "body": "Answer six short questions. If you miss one, you can try it once more and then see why the answer is right. Any question you missed comes back once in a review round at the end. This is for practice, not a graded test.",
+        "continueLabel": "Start"
+      },
+      "edges": [{ "to": "q1" }]
+    },
+    {
+      "id": "q1",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-1",
+        "prompt": "What do plants use to make their own food by photosynthesis?",
+        "options": [
+          { "id": "a", "label": "Energy from light" },
+          { "id": "b", "label": "Energy from the soil" },
+          { "id": "c", "label": "Energy from wind" },
+          { "id": "d", "label": "Energy from sound" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Plants make their own food by photosynthesis, using energy from light.",
+        "maxRetries": 1,
+        "topic": "Light",
+        "shuffle": true
+      },
+      "edges": [{ "to": "q2" }]
+    },
+    {
+      "id": "q2",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-2",
+        "prompt": "Which two things does photosynthesis take in?",
+        "options": [
+          { "id": "a", "label": "Carbon dioxide and water" },
+          { "id": "b", "label": "Glucose and oxygen" },
+          { "id": "c", "label": "Oxygen and sunlight only" },
+          { "id": "d", "label": "Glucose and water" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Photosynthesis takes in carbon dioxide and water.",
+        "maxRetries": 1,
+        "topic": "Inputs and outputs",
+        "shuffle": true
+      },
+      "edges": [{ "to": "q3" }]
+    },
+    {
+      "id": "q3",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-3",
+        "prompt": "Which two things does photosynthesis give out?",
+        "options": [
+          { "id": "a", "label": "Glucose (a sugar) and oxygen" },
+          { "id": "b", "label": "Carbon dioxide and water" },
+          { "id": "c", "label": "Glucose and carbon dioxide" },
+          { "id": "d", "label": "Oxygen and water only" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Photosynthesis gives out glucose (a sugar) and oxygen.",
+        "maxRetries": 1,
+        "topic": "Inputs and outputs",
+        "shuffle": true
+      },
+      "edges": [{ "to": "q4" }]
+    },
+    {
+      "id": "q4",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-4",
+        "prompt": "In most plants, where does photosynthesis happen mainly?",
+        "options": [
+          { "id": "a", "label": "In the leaves, inside chloroplasts" },
+          { "id": "b", "label": "In the roots, deep in the soil" },
+          { "id": "c", "label": "In the seeds, inside the shell" },
+          { "id": "d", "label": "In the bark, inside the trunk" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "In most plants, photosynthesis happens mainly in the leaves, inside chloroplasts.",
+        "maxRetries": 1,
+        "topic": "Where it happens",
+        "shuffle": true
+      },
+      "edges": [{ "to": "q5" }]
+    },
+    {
+      "id": "q5",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-5",
+        "prompt": "What is chlorophyll?",
+        "options": [
+          { "id": "a", "label": "The green pigment in chloroplasts that absorbs light" },
+          { "id": "b", "label": "The sugar that photosynthesis makes" },
+          { "id": "c", "label": "The gas that leaves give out" },
+          { "id": "d", "label": "The tiny pores on a leaf" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Chlorophyll is the green pigment in chloroplasts that absorbs light.",
+        "maxRetries": 1,
+        "topic": "Light",
+        "shuffle": true
+      },
+      "edges": [{ "to": "q6" }]
+    },
+    {
+      "id": "q6",
+      "type": "recall",
+      "config": {
+        "itemId": "photosynthesis-6",
+        "prompt": "How do leaves take in carbon dioxide?",
+        "options": [
+          { "id": "a", "label": "Through tiny pores called stomata" },
+          { "id": "b", "label": "Through the roots" },
+          { "id": "c", "label": "Through the chloroplasts only" },
+          { "id": "d", "label": "Through the leaf's green pigment" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Leaves take in carbon dioxide through tiny pores called stomata.",
+        "maxRetries": 1,
+        "topic": "Where it happens",
+        "shuffle": true
+      },
+      "edges": [{ "to": "review" }]
+    },
+    {
+      "id": "review",
+      "type": "reviewQueue",
+      "config": {
+        "title": "Review round",
+        "from": ["q1", "q2", "q3", "q4", "q5", "q6"],
+        "intro": "Here are the questions you missed. Try each one once more."
+      },
+      "edges": [{ "to": "result" }]
+    },
+    {
+      "id": "result",
+      "type": "masterySummary",
+      "config": {
+        "title": "Photosynthesis basics: your results",
+        "body": "Here is how you did. You can send this result to your tutor.",
+        "from": "review",
+        "tutorShare": { "label": "Send result to tutor", "url": "https://wa.me/12125550142" }
+      },
+      "edges": []
+    }
+  ],
+  "theme": "default"
+}

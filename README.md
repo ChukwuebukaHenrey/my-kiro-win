@@ -91,7 +91,7 @@ This project was built for a Kiro hackathon, so here is exactly which agent did 
 - `e04c419`: the visual pass for both apps (theme tokens, cards, header, landing pages, budget meter, answer feedback).
 - The `activity-check` spec (`.kiro/specs/activity-check/`) and the Check page with its JSON-path locator and broken examples.
 - `create-app` tasks 3â€“12: planner, CLI, folder-based codegen discovery, the generalised lint rule, the quiz-sprint app, the shared-foundation test and the EXTENDING.md section.
-- The `activity-author` agent config (`.kiro/agents/activity-author.json`), written to the Kiro custom-agent format but not run in Kiro (no Kiro credits were left).
+- The `activity-author` agent config (`.kiro/agents/activity-author.json`), written to the Kiro custom-agent format but not run in Kiro (no Kiro credits were left). Its instructions were run once by a Claude Code sub-agent instead, which wrote `activities/practice-photosynthesis.json`; the validator passed it and the facts were checked by hand (KIRO_LOG.md).
 - This README, ROADMAP.md, ASSETS.md and the later KIRO_LOG entries.
 
 Claude Code worked inside the same rules: it followed the Kiro steering files and wrote its specs in the same requirements/design/tasks format, but Kiro's hooks did not run in those sessions. The same `pnpm check` ran instead as the pre-commit hook. Entries in KIRO_LOG.md say which agent did the work.

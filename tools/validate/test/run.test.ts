@@ -255,6 +255,7 @@ describe('run (validate CLI core)', () => {
       expect(statusLines).toEqual([
         `PASS ${ROOT}activities/core-demo-study-break.json`,
         `PASS ${ROOT}activities/practice-fractions.json`,
+        `PASS ${ROOT}activities/practice-photosynthesis.json`,
         `PASS ${ROOT}activities/quiz-sprint-sample.json`,
         `PASS ${ROOT}activities/shop-gift-bundle.json`,
       ]);

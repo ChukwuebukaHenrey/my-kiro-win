@@ -24,7 +24,7 @@ Text for the submission form, plus the demo video script. Items marked **[you]**
 
 **Testing instructions.** Open either URL; no login is needed. Demo activities are at `/play/demo/shop-gift-bundle` and `/play/demo/practice-fractions`. For the checker: open `/check` in Practice Path, press "Load a broken example", then "Check".
 
-**Kiro.** Built with Kiro specs, steering, four agent hooks, MCP (Context7) and fast-check property tests from 18 to 27 Nov 2026. Later work (the visual pass, the Check page, the rest of create-app, the custom agent config and the docs) was done in Claude Code because Kiro credits ran low; the README section "How Kiro and other agents were used" lists each part and KIRO_LOG.md marks each entry. The `activity-author` custom agent config is in `.kiro/agents/` but has not been run in Kiro, because no Kiro credits were left; it is listed as config only.
+**Kiro.** Built with Kiro specs, steering, four agent hooks, MCP (Context7) and fast-check property tests from 18 to 27 Nov 2026. Later work (the visual pass, the Check page, the rest of create-app, the custom agent config and the docs) was done in Claude Code because Kiro credits ran low; the README section "How Kiro and other agents were used" lists each part and KIRO_LOG.md marks each entry. The `activity-author` custom agent config is in `.kiro/agents/` but has not been run in Kiro, because no Kiro credits were left. Its instructions were run once by a Claude Code sub-agent as a stand-in, which wrote `activities/practice-photosynthesis.json` (validated and fact-checked by hand).
 
 **Pre-existing work.** None beyond the open-source packages listed in ASSETS.md.
 
