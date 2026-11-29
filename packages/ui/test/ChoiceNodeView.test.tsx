@@ -31,7 +31,7 @@ describe('ChoiceNodeView', () => {
     for (const option of cfg.options) {
       expect(screen.getByRole('radio', { name: option.label })).toBeDefined();
     }
-    expect(screen.getByRole('button', { name: 'Submit' }).getAttribute('type')).toBe('submit');
+    expect(screen.getByRole('button', { name: 'Next' }).getAttribute('type')).toBe('submit');
   });
 
   it('moves the selection with the arrow keys', async () => {
@@ -43,14 +43,14 @@ describe('ChoiceNodeView', () => {
     expect((screen.getByRole('radio', { name: 'Bread' }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByRole('radio', { name: 'Apple' }) as HTMLInputElement).checked).toBe(false);
 
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onRespond).toHaveBeenCalledWith({ optionId: 'bread' });
   });
 
   it('calls onRespond once with { optionId } when submitted with a selection', async () => {
     const { user, onRespond } = setup();
     await user.click(screen.getByRole('radio', { name: 'Cheese' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onRespond).toHaveBeenCalledTimes(1);
     expect(onRespond).toHaveBeenCalledWith({ optionId: 'cheese' });
   });
@@ -76,7 +76,7 @@ describe('ChoiceNodeView', () => {
     const group = screen.getByRole('radiogroup', { name: 'Pick a snack' });
     expect(group.hasAttribute('aria-describedby')).toBe(false);
 
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onRespond).not.toHaveBeenCalled();
     const message = screen.getByRole('alert');
     expect(message.textContent).toBe('Choose an answer first.');
@@ -87,9 +87,9 @@ describe('ChoiceNodeView', () => {
   it('ignores further submissions after a response', async () => {
     const { user, onRespond } = setup();
     await user.click(screen.getByRole('radio', { name: 'Apple' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     await user.click(screen.getByRole('radio', { name: 'Bread' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     await user.keyboard('{Enter}');
     expect(onRespond).toHaveBeenCalledTimes(1);
     expect(onRespond).toHaveBeenCalledWith({ optionId: 'apple' });
@@ -101,13 +101,13 @@ describe('ChoiceNodeView', () => {
     const { rerender } = render(<ChoiceNodeView cfg={cfg} onRespond={onRespond} nodeState={undefined} rejections={0} />);
 
     await user.click(screen.getByRole('radio', { name: 'Bread' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onRespond).toHaveBeenCalledTimes(1);
 
     rerender(<ChoiceNodeView cfg={cfg} onRespond={onRespond} nodeState={undefined} rejections={1} />);
     expect((screen.getByRole('radio', { name: 'Bread' }) as HTMLInputElement).checked).toBe(true);
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onRespond).toHaveBeenCalledTimes(2);
     expect(onRespond).toHaveBeenLastCalledWith({ optionId: 'bread' });
   });

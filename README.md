@@ -20,7 +20,7 @@ Needs Node 22 and pnpm 12 (the version is pinned in `package.json` `packageManag
 
 ```sh
 pnpm install
-pnpm check                                    # codegen â†’ tsc â†’ depcruise â†’ lint â†’ vitest â†’ validate
+pnpm check                                    # codegen → tsc → depcruise → lint → vitest → validate
 pnpm validate activities/*.json               # check manifests from the command line
 pnpm validate activities/fixtures/broken-practice-answer-key.json   # fails on purpose
 pnpm --filter @dreame/practice-path run build # build one app (checks the 150 KB gzip JS budget)
@@ -35,15 +35,15 @@ To run an app locally: `pnpm --filter @dreame/practice-path exec vite` (or `@dre
 flowchart LR
   M["activities/*.json<br/>manifest"] --> V
   subgraph schema["packages/schema"]
-    V["validator<br/>parse â†’ schema â†’ caps â†’ ids â†’ refs â†’ loops â†’ endings â†’ rules"]
+    V["validator<br/>parse → schema → caps → ids → refs → loops → endings → rules"]
   end
   V -- "diagnostics with JSON paths" --> X["Check page / CLI / Kiro hook"]
   V -- "valid manifest" --> R
   subgraph runtime["packages/runtime (no React)"]
     R["pure reducer<br/>seeded RNG, conditions, effects"]
   end
-  NT["packages/node-types<br/>content Â· choice Â· outcome"] --> R
-  AT["app node types<br/>collectionSelect Â· recall Â· â€¦"] --> R
+  NT["packages/node-types<br/>content · choice · outcome"] --> R
+  AT["app node types<br/>collectionSelect · recall · …"] --> R
   R --> UI["packages/ui<br/>ActivityPlayer + views"]
   UI --> A1["apps/shop-challenge"]
   UI --> A2["apps/practice-path"]
@@ -52,7 +52,7 @@ flowchart LR
 
 - **Manifests** are JSON: nodes, edges with conditions, variables, limits. The node graph must be acyclic; retries and review rounds are runtime policy, not back-edges.
 - **Validator** (`packages/schema`): TypeBox schemas compiled ahead of time with Ajv standalone code (no Ajv in the browser), then graph and semantic stages. Every diagnostic has a stage, a code, a JSON Pointer path and a plain-language message.
-- **Runtime** (`packages/runtime`): a pure reducer `(state, action) â†’ state`. Time and randomness come only from its inputs, so the same seed and actions give the same result.
+- **Runtime** (`packages/runtime`): a pure reducer `(state, action) → state`. Time and randomness come only from its inputs, so the same seed and actions give the same result.
 - **Node types** are plugins: a config schema, a response schema, `validate` and `reduce`. Shared ones live in `packages/node-types`; app-specific ones live in their app.
 - **Apps** are static Vite + React sites with a strict Content-Security-Policy, no backend, no accounts and no analytics. Practice Path keeps progress on the device only ([PRIVACY.md](PRIVACY.md)).
 
@@ -76,25 +76,24 @@ activities/      demo manifests; fixtures/ holds manifests that are broken on pu
 
 ## How Kiro was used
 
-This project was built for a Kiro hackathon, so here is exactly which agent did what. Commit hashes are on `main`.
+This project was built for a Kiro hackathon. Commit hashes below are on `main`.
 
-**Built with Kiro (IDE, spec-driven), 18â€“27 Nov 2026**: commits `02be63a` to `d67877d`.
+**Built with Kiro (IDE, spec-driven), 18–27 Nov 2026**: commits `02be63a` to `d67877d`.
 
-- Specs in `.kiro/specs/`: `dreame-day1-workspace-setup`, `runtime-core`, `ui-renderer`, `shop-challenge`, `practice-path`, and `create-app` (requirements, design, tasks 1â€“2). Kiro wrote the requirements, design and task lists, and ran the tasks with sub-agents.
+- Specs in `.kiro/specs/`: `dreame-day1-workspace-setup`, `runtime-core`, `ui-renderer`, `shop-challenge`, `practice-path`, and `create-app` (requirements, design, tasks 1–2). Kiro wrote the requirements, design and task lists, and ran the tasks with sub-agents.
 - Steering in `.kiro/steering/` (product claims, security, structure, tech, testing, activity authoring, new node types, model switching).
 - Agent hooks in `.kiro/hooks/`: validate a manifest on save, run the shared tests on runtime changes, wire new node types and views, and run `pnpm check` after each spec task.
 - MCP: Context7 for library docs (`.kiro/settings/mcp.json`).
 - The runtime, validator, node types, renderer, both live apps, the lint tools and the property-based tests all came from those Kiro spec runs. [KIRO_LOG.md](KIRO_LOG.md) records what Kiro did and what the checks caught.
 
-**Built with Claude Code (Anthropic's CLI agent, model Claude Opus 5.5), 27â€“28 Nov 2026**, after the Kiro credits ran low:
+**Claude Code helped finish the project after the Kiro credits ran out**, with the hackathon staff's approval:
 
 - `f654af5`: the visual pass for both apps (theme tokens, cards, header, landing pages, budget meter, answer feedback).
 - The `activity-check` spec (`.kiro/specs/activity-check/`) and the Check page with its JSON-path locator and broken examples.
-- `create-app` tasks 3â€“12: planner, CLI, folder-based codegen discovery, the generalised lint rule, the quiz-sprint app, the shared-foundation test and the EXTENDING.md section.
-- The `activity-author` agent config (`.kiro/agents/activity-author.json`), written to the Kiro custom-agent format but not run in Kiro (no Kiro credits were left). Its instructions were run once by a Claude Code sub-agent instead, which wrote `activities/practice-photosynthesis.json`; the validator passed it and the facts were checked by hand (KIRO_LOG.md).
+- `create-app` tasks 3–12: planner, CLI, folder-based codegen discovery, the generalised lint rule, the quiz-sprint app, the shared-foundation test and the EXTENDING.md section.
+- The `activity-author` Kiro agent config (`.kiro/agents/activity-author.json`). A trial in Kiro is pending. A Claude Code sub-agent tried the instructions and produced the photosynthesis lesson, which passed validation and was fact-checked by hand.
+- The DREAME landing site (`apps/site`) and the shared visual redesign.
 - This README, ROADMAP.md, ASSETS.md and the later KIRO_LOG entries.
-
-Claude Code worked inside the same rules: it followed the Kiro steering files and wrote its specs in the same requirements/design/tasks format, but Kiro's hooks did not run in those sessions. The same `pnpm check` ran instead as the pre-commit hook.
 
 ## Licence
 

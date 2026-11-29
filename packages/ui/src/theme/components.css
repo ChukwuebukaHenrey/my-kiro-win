@@ -1,8 +1,9 @@
 /*
- * Component rules of @dreame/ui (design C5). Every value comes from tokens.css.
+ * Component rules of @dreame/ui (design C5; visual-redesign D4, D5). Values come from tokens.css.
  * Every transition and animation duration is a --dr-motion-duration-* token, so reduced
  * motion sets all of them to 0ms (Requirement 14.1). Components use these class names
- * and no inline style.
+ * and no inline style. Look: one task per screen (Typeform), chunky buttons with a solid
+ * bottom edge and bold flat colour (the Duolingo-like references).
  */
 
 /* Focus ring for every focusable element (Requirement 7.3). */
@@ -15,7 +16,7 @@
 @keyframes dr-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--dr-space-2));
+    transform: translateY(var(--dr-space-3));
   }
   to {
     opacity: 1;
@@ -24,33 +25,81 @@
 }
 
 @keyframes dr-pop {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.85);
   }
-  to {
+  70% {
     opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
     transform: none;
   }
 }
 
+/* The player: one card, one task. */
 .dr-player {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-6);
   font-family: var(--dr-font-family);
   font-size: var(--dr-font-size-base);
   line-height: var(--dr-line-height);
   color: var(--dr-color-text);
   background-color: var(--dr-color-bg);
-  padding: var(--dr-space-6);
+  padding: var(--dr-space-8);
   border: 1px solid var(--dr-color-border-soft);
   border-radius: var(--dr-radius-lg);
   box-shadow: var(--dr-shadow-card);
 }
 
+/* Progress bar above every step (visual-redesign D5). */
+.dr-progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dr-space-3);
+}
+
+.dr-progress {
+  flex: 1;
+  height: 6px;
+  border: 0;
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-surface);
+  color: var(--dr-color-accent);
+  overflow: hidden;
+  appearance: none;
+}
+
+.dr-progress::-webkit-progress-bar {
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-surface);
+}
+
+.dr-progress::-webkit-progress-value {
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-accent);
+  transition: width var(--dr-motion-duration-slow) ease-out;
+}
+
+.dr-progress::-moz-progress-bar {
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-accent);
+}
+
+.dr-step {
+  font-size: var(--dr-font-size-sm);
+  font-weight: var(--dr-font-weight-bold);
+  color: var(--dr-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .dr-node {
   display: flex;
   flex-direction: column;
-  gap: var(--dr-space-4);
+  gap: var(--dr-space-6);
   animation: dr-enter var(--dr-motion-duration-slow) ease-out;
 }
 
@@ -58,8 +107,14 @@
   margin: 0;
   font-size: var(--dr-font-size-xl);
   font-weight: var(--dr-font-weight-bold);
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--dr-color-text);
+}
+
+/* Inside the player the step title is the big Typeform-style prompt. */
+.dr-player .dr-heading {
+  font-size: var(--dr-font-size-xl);
 }
 
 /* Line breaks in a manifest body show as line breaks (Requirements 9.1, 11.1). */
@@ -68,6 +123,10 @@
   white-space: pre-line;
   line-height: var(--dr-line-height);
   color: var(--dr-color-text);
+}
+
+.dr-player .dr-body {
+  color: var(--dr-color-text-muted);
 }
 
 :where(.dr-node) h3 {
@@ -82,7 +141,7 @@
   padding-left: var(--dr-space-6);
 }
 
-/* Buttons and links styled as buttons (Requirement 6.5). */
+/* Buttons and links styled as buttons (Requirement 6.5): chunky, with a solid bottom edge. */
 .dr-button {
   display: inline-flex;
   align-items: center;
@@ -92,9 +151,10 @@
   min-height: var(--dr-touch-target-min);
   min-width: var(--dr-touch-target-min);
   padding: var(--dr-space-3) var(--dr-space-6);
-  border: 2px solid var(--dr-color-border-soft);
-  border-radius: var(--dr-radius-pill);
+  border: 1px solid var(--dr-color-border-soft);
+  border-radius: var(--dr-radius-md);
   background-color: var(--dr-color-bg);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   color: var(--dr-color-text);
   font-family: inherit;
   font-size: var(--dr-font-size-base);
@@ -103,6 +163,7 @@
   cursor: pointer;
   transition: background-color var(--dr-motion-duration-fast) ease-in-out,
     border-color var(--dr-motion-duration-fast) ease-in-out,
+    box-shadow var(--dr-motion-duration-fast) ease-in-out,
     transform var(--dr-motion-duration-fast) ease-in-out;
 }
 
@@ -116,6 +177,7 @@
 }
 
 .dr-button-primary {
+  min-height: 3rem;
   border-color: var(--dr-color-accent);
   background-color: var(--dr-color-accent);
   color: var(--dr-color-on-accent);
@@ -127,7 +189,7 @@
   background-color: var(--dr-color-accent-strong);
 }
 
-/* A form's last primary button spans the card on small screens, like a game "go" button. */
+/* A step's main action spans the card, like a game "go" button. */
 .dr-node > .dr-button-primary {
   align-self: stretch;
 }
@@ -145,14 +207,16 @@
 .dr-choice legend {
   margin-bottom: var(--dr-space-4);
   padding: 0;
-  font-size: var(--dr-font-size-lg);
+  font-size: var(--dr-font-size-xl);
   font-weight: var(--dr-font-weight-bold);
-  line-height: 1.35;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--dr-color-text);
 }
 
-/* Option rows: the whole label is the touch target (Requirement 6.5). */
+/* Option cards: the whole label is the touch target (Requirement 6.5). */
 .dr-option {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--dr-space-3);
@@ -160,14 +224,16 @@
   min-height: var(--dr-touch-target-min);
   min-width: var(--dr-touch-target-min);
   padding: var(--dr-space-3) var(--dr-space-4);
-  border: 2px solid var(--dr-color-border-soft);
+  border: 1px solid var(--dr-color-border-soft);
   border-radius: var(--dr-radius-md);
   background-color: var(--dr-color-bg);
   color: var(--dr-color-text);
   cursor: pointer;
   transition: border-color var(--dr-motion-duration-base) ease-in-out,
-    background-color var(--dr-motion-duration-base) ease-in-out;
+    background-color var(--dr-motion-duration-base) ease-in-out,
+    transform var(--dr-motion-duration-fast) ease-in-out;
 }
+
 
 .dr-option:hover {
   border-color: var(--dr-color-accent);
@@ -185,6 +251,7 @@
   background-color: var(--dr-color-accent-soft);
 }
 
+
 .dr-option input {
   flex-shrink: 0;
   width: var(--dr-control-size);
@@ -195,11 +262,12 @@
 
 .dr-error {
   margin: 0;
-  padding: var(--dr-space-2) var(--dr-space-3);
-  border-radius: var(--dr-radius-sm);
+  padding: var(--dr-space-3) var(--dr-space-4);
+  border-radius: var(--dr-radius-md);
   background-color: var(--dr-color-danger-bg);
   color: var(--dr-color-danger);
   font-weight: var(--dr-font-weight-bold);
+  animation: dr-enter var(--dr-motion-duration-base) ease-out;
 }
 
 .dr-note {
@@ -211,15 +279,33 @@
 .dr-notice {
   margin: 0;
   padding: var(--dr-space-3) var(--dr-space-4);
-  border-radius: var(--dr-radius-sm);
+  border-radius: var(--dr-radius-md);
   background-color: var(--dr-color-notice-bg);
   color: var(--dr-color-notice-text);
 }
 
-/* Endings get a coloured band and a small pop-in, so finishing feels like a reward. */
+/* Endings: a coloured band and a pop-in, so finishing feels like a reward. */
 .dr-outcome {
-  padding-top: var(--dr-space-4);
-  border-top: var(--dr-space-1) solid var(--dr-color-accent);
+  padding: var(--dr-space-6);
+  border-radius: var(--dr-radius-md);
+  background-color: var(--dr-color-accent-soft);
+  text-align: center;
+  align-items: center;
+}
+
+.dr-outcome::before {
+  content: '★' / '';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dr-space-12);
+  height: var(--dr-space-12);
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-accent);
+  box-shadow: var(--dr-shadow-raised);
+  color: var(--dr-color-on-accent);
+  font-size: var(--dr-font-size-xl);
+  animation: dr-pop var(--dr-motion-duration-slow) ease-out;
 }
 
 .dr-outcome > .dr-heading {
@@ -227,11 +313,15 @@
   animation: dr-pop var(--dr-motion-duration-slow) ease-out;
 }
 
+.dr-outcome > .dr-body {
+  color: var(--dr-color-text);
+}
+
 /* CTA with its destination and confirm step (ExternalLinkButton). */
 .dr-link {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--dr-space-2);
 }
 
@@ -243,10 +333,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--dr-space-2);
   padding: var(--dr-space-3);
   border-radius: var(--dr-radius-md);
-  background-color: var(--dr-color-surface);
+  background-color: var(--dr-color-bg);
 }
 
 .dr-link [role='group'] p {
@@ -258,5 +349,9 @@
   .dr-player {
     padding: var(--dr-space-4);
     border-radius: var(--dr-radius-md);
+  }
+
+  .dr-player .dr-heading {
+    font-size: var(--dr-font-size-xl);
   }
 }

@@ -36,18 +36,49 @@ export function LandingView(): ReactNode {
 
   return (
     <section className="dr-node pp-landing">
-      <p className="pp-eyebrow">Practice that brings back what you missed</p>
-      <h1 className="dr-heading">Practice Path</h1>
-      <p className="dr-body pp-lead">
-        Practice lessons for tutors and lesson creators: learners answer a question, read why, and every question
-        missed on the first try comes back in a review round.
-      </p>
+      <div className="pp-hero">
+        <div className="pp-hero-text">
+          <p className="pp-eyebrow">Practice that brings back what you missed</p>
+          <h1 className="dr-heading">Practice Path</h1>
+          <p className="dr-body pp-lead">
+            Practice lessons for tutors and lesson creators: learners answer a question, read why, and every question
+            missed on the first try comes back in a review round.
+          </p>
+          {links[0] === undefined ? null : (
+            <Link className="dr-button dr-button-primary pp-hero-cta" to={`/play/demo/${links[0].id}`}>
+              Start practising
+            </Link>
+          )}
+        </div>
+        {/* A static preview of a question; decorative, so it is hidden from assistive technology. */}
+        <div className="pp-hero-art" aria-hidden="true">
+          <div className="pp-art-card">
+            <span className="pp-art-bar">
+              <span className="pp-art-bar-fill" />
+            </span>
+            <span className="pp-art-q">Which fraction equals 1/2?</span>
+            <span className="pp-art-option pp-art-right">
+              <span className="pp-art-key">A</span>3/6
+            </span>
+            <span className="pp-art-option">
+              <span className="pp-art-key">B</span>2/3
+            </span>
+            <span className="pp-art-option">
+              <span className="pp-art-key">C</span>1/3
+            </span>
+            <span className="pp-art-feedback">Correct! 3/6 simplifies to 1/2.</span>
+          </div>
+        </div>
+      </div>
       <ul className="pp-demos">
         {links.map((link) => (
           <li key={link.id}>
             <Link className="pp-demo-card" to={`/play/demo/${link.id}`}>
               {link.title}
             </Link>
+            {link.lesson !== null ? (
+              <span className="dr-note pp-demo-meta">{link.lesson.itemIds.length} questions · about {Math.max(2, Math.round(link.lesson.itemIds.length / 2))} minutes</span>
+            ) : null}
             {link.lesson !== null ? (
               <span className="dr-note">
                 {' '}

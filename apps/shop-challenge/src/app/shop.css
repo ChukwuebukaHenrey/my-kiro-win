@@ -414,3 +414,145 @@
     padding: var(--dr-space-4) var(--dr-space-3);
   }
 }
+
+/* ---- visual-redesign D3, D6, D7 ---- */
+
+/* The lesson title above the player reads as a small label; the player holds the big prompt. */
+.shop-main > h1.dr-heading {
+  font-size: var(--dr-font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dr-color-text-muted);
+}
+
+.shop-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--dr-space-8);
+  align-items: center;
+}
+
+.shop-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-4);
+}
+
+.shop-landing .shop-hero .dr-heading {
+  font-size: 3.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.shop-hero-cta {
+  align-self: flex-start;
+}
+
+.shop-hero-art {
+  display: flex;
+  justify-content: center;
+}
+
+.shop-art-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dr-space-3);
+  width: 100%;
+  max-width: 18rem;
+  padding: var(--dr-space-6);
+  border: 2px solid var(--dr-color-border-soft);
+  border-radius: var(--dr-radius-lg);
+  background-color: var(--dr-color-bg);
+  box-shadow: var(--dr-shadow-card);
+}
+
+.shop-art-title {
+  font-weight: var(--dr-font-weight-bold);
+}
+
+.shop-art-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--dr-space-2);
+}
+
+.shop-art-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  border: 2px solid var(--dr-color-border-soft);
+  border-radius: var(--dr-radius-md);
+  background-color: var(--dr-color-page);
+  font-size: var(--dr-font-size-2xl);
+}
+
+.shop-art-picked {
+  border-color: var(--dr-color-accent);
+  background-color: var(--dr-color-accent-soft);
+}
+
+.shop-art-meter {
+  height: var(--dr-space-3);
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-surface);
+  overflow: hidden;
+}
+
+.shop-art-meter-fill {
+  display: block;
+  width: 82%;
+  height: 100%;
+  border-radius: var(--dr-radius-pill);
+  background-color: var(--dr-color-success);
+}
+
+.shop-art-total {
+  font-size: var(--dr-font-size-sm);
+  font-weight: var(--dr-font-weight-bold);
+  color: var(--dr-color-success);
+}
+
+/* Product tiles: big emoji on a tinted square, a clear picked state. */
+.shop-product {
+  font-size: var(--dr-font-size-base);
+}
+
+.shop-product .shop-emoji {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: var(--dr-font-size-2xl);
+  border-radius: var(--dr-radius-md);
+  background-color: var(--dr-color-accent-soft);
+}
+
+/* The bundle bar stays in view while the list scrolls on phones. */
+.shop-bundle-bar {
+  position: sticky;
+  bottom: var(--dr-space-2);
+  z-index: 1;
+  box-shadow: var(--dr-shadow-card);
+}
+
+.shop-meter {
+  height: var(--dr-space-4);
+}
+
+@media (max-width: 40rem) {
+  .shop-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-landing .shop-hero .dr-heading {
+    font-size: var(--dr-font-size-2xl);
+  }
+
+  .shop-hero-cta {
+    align-self: stretch;
+  }
+}
+
+/* Home pages get a wider column for the hero. */
+.shop-main:has(.shop-landing) {
+  max-width: 64rem;
+}

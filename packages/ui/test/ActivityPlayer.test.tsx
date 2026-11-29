@@ -47,12 +47,12 @@ describe('ActivityPlayer', () => {
     expect(document.activeElement).toBe(player());
 
     await user.click(screen.getByRole('radio', { name: 'Tired and a bit foggy' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(player().getAttribute('data-node-id')).toBe('breakLength');
     expect(document.activeElement).toBe(player());
 
     await user.click(screen.getByRole('radio', { name: 'About 30 minutes' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(player().getAttribute('data-node-id')).toBe('longBreak');
     const heading = screen.getByRole('heading', { level: 2, name: 'Take a proper rest' });
     expect(document.activeElement).toBe(heading);
@@ -97,7 +97,7 @@ describe('ActivityPlayer', () => {
     expect(screen.queryByRole('status')).toBeNull();
 
     await user.click(screen.getByRole('radio', { name: 'Option A' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(player().getAttribute('data-node-id')).toBe('stopped');
     expect(screen.getByRole('status').textContent).toBe('This activity stopped because it reached its step limit.');
     expect(screen.getByRole('heading', { level: 2, name: 'Stopped early' })).toBeDefined();
