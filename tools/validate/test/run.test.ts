@@ -258,6 +258,7 @@ describe('run (validate CLI core)', () => {
         `PASS ${ROOT}activities/practice-photosynthesis.json`,
         `PASS ${ROOT}activities/quiz-sprint-sample.json`,
         `PASS ${ROOT}activities/shop-gift-bundle.json`,
+        `PASS ${ROOT}activities/site-coin-run.json`,
       ]);
       expect(io.stdout.join('\n')).not.toContain('fixtures');
     });

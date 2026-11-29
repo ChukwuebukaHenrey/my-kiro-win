@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "profile": "core",
+  "activityId": "site-coin-run",
+  "version": 1,
+  "requires": { "content": 1, "choice": 1, "outcome": 1 },
+  "entryNodeId": "intro",
+  "fallbackOutcomeId": "clear",
+  "limits": { "maxNodes": 10, "maxTransitions": 10 },
+  "variables": [{ "id": "coins", "type": "number", "initial": 0, "min": 0, "max": 9 }],
+  "nodes": [
+    {
+      "id": "intro",
+      "type": "content",
+      "config": {
+        "title": "Coin Run",
+        "body": "A tiny branching level, written as a DREAME manifest. Coins are a runtime variable, and the coins you collect decide which ending you reach.",
+        "continueLabel": "Play"
+      },
+      "edges": [{ "to": "split" }]
+    },
+    {
+      "id": "split",
+      "type": "choice",
+      "config": {
+        "prompt": "The path splits. Which way?",
+        "options": [
+          { "id": "high", "label": "Over the pipes", "effects": [{ "op": "add", "var": "coins", "value": 2 }] },
+          { "id": "low", "label": "Through the tunnel", "effects": [{ "op": "add", "var": "coins", "value": 1 }] }
+        ]
+      },
+      "edges": [{ "to": "gap" }]
+    },
+    {
+      "id": "gap",
+      "type": "choice",
+      "config": {
+        "prompt": "A gap in the floor. What now?",
+        "options": [
+          { "id": "jump", "label": "Jump it", "effects": [{ "op": "add", "var": "coins", "value": 1 }] },
+          { "id": "bridge", "label": "Build a bridge", "effects": [{ "op": "add", "var": "coins", "value": 2 }] },
+          { "id": "lift", "label": "Wait for the lift" }
+        ]
+      },
+      "edges": [
+        { "to": "gold", "when": { "op": "gte", "ref": { "var": "coins" }, "value": 4 } },
+        { "to": "lift", "when": { "op": "eq", "ref": { "answer": "gap" }, "value": "lift" } },
+        { "to": "clear" }
+      ]
+    },
+    {
+      "id": "gold",
+      "type": "outcome",
+      "config": {
+        "title": "Gold run",
+        "body": "Four coins. The edge that sent you here only opens when coins is at least 4."
+      },
+      "edges": []
+    },
+    {
+      "id": "lift",
+      "type": "outcome",
+      "config": {
+        "title": "Slow and steady",
+        "body": "You rode the lift to the flag. This ending is picked by the answer you gave, not by the coins."
+      },
+      "edges": []
+    },
+    {
+      "id": "clear",
+      "type": "outcome",
+      "config": {
+        "title": "Level clear",
+        "body": "You reached the flag. Go over the pipes and build the bridge for the gold ending."
+      },
+      "edges": []
+    }
+  ],
+  "theme": "default"
+}
