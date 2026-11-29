@@ -4,6 +4,7 @@ A small, open-source toolkit for structured playable activities (quizzes, practi
 
 **Live apps** (no sign-up, no tracking):
 
+- **DREAME site**, the landing page: what the toolkit is, how it works, and links to both apps. https://dreame-three.vercel.app/
 - **Shop Challenge**, for small online sellers: build a gift bundle under a budget, then contact the seller. https://my-kiro-win-shop-challenge.vercel.app/
 - **Practice Path**, for tutors: answer, read why, and missed questions come back in a review round. https://my-kiro-win-practice-path.vercel.app/
 - **Check an activity** (in Practice Path): paste or break a manifest, see each error with its exact JSON path and line, fix it, then play it. https://my-kiro-win-practice-path.vercel.app/check
