@@ -16,13 +16,15 @@ Text for the submission form, plus the demo video script. Items marked **[you]**
 
 **Hypothesis.** A small, inspectable toolkit with explicit validation and Kiro-specific workflows makes structured playable applications easier to build and maintain. Not yet compared with other tools; claimed as a hypothesis only.
 
+**Landing site** (https://dreame-three.vercel.app/): what DREAME is, how it works, and links to both apps.
+
 **App 1 — Shop Challenge** (https://my-kiro-win-shop-challenge.vercel.app/): for small online sellers. Shoppers build a gift bundle under a budget and an occasion, get a suggestion, and contact the seller on WhatsApp or Telegram.
 
 **App 2 — Practice Path** (https://my-kiro-win-practice-path.vercel.app/): for tutors. Learners answer, read why, missed questions come back in a review round, and learners can send their result to the tutor. Progress stays on the device. The "Check an activity" page (`/check`) shows the validator at work: paste or break a manifest, see each error with its JSON path and line, fix it, then play it.
 
 **How the template works.** Node-type registry, strict precompiled schemas, a staged graph validator, a pure seeded reducer, shared accessible views, property-based tests, and `pnpm create-app <name>`, which made a third app (quiz-sprint) in 1.4 s with three printed hand edits and one unprinted test edit (see KIRO_LOG.md).
 
-**Testing instructions.** Open either URL; no login is needed. Demo activities are at `/play/demo/shop-gift-bundle` and `/play/demo/practice-fractions`. For the checker: open `/check` in Practice Path, press "Load a broken example", then "Check".
+**Testing instructions.** Open any of the three URLs; no login is needed. Demo activities are at `/play/demo/shop-gift-bundle` and `/play/demo/practice-fractions`. For the checker: open `/check` in Practice Path, press "Load a broken example", then "Check".
 
 **Kiro.** From 18 to 27 Nov 2026, DREAME used Kiro specs, steering, four agent hooks, MCP (Context7) and fast-check property tests. The README lists which parts used Kiro. The repository includes the `activity-author` custom agent config in `.kiro/agents/`. A trial in Kiro is pending.
 

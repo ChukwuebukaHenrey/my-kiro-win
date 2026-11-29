@@ -4,6 +4,7 @@ A small, open-source toolkit for structured playable activities (quizzes, practi
 
 **Live apps** (no sign-up, no tracking):
 
+- **DREAME site**, the landing page: what the toolkit is, how it works, and links to both apps. https://dreame-three.vercel.app/
 - **Shop Challenge**, for small online sellers: build a gift bundle under a budget, then contact the seller. https://my-kiro-win-shop-challenge.vercel.app/
 - **Practice Path**, for tutors: answer, read why, and missed questions come back in a review round. https://my-kiro-win-practice-path.vercel.app/
 - **Check an activity** (in Practice Path): paste or break a manifest, see each error with its exact JSON path and line, fix it, then play it. https://my-kiro-win-practice-path.vercel.app/check
@@ -92,7 +93,7 @@ This project was built for a Kiro hackathon. Commit hashes below are on `main`.
 - The `activity-check` spec (`.kiro/specs/activity-check/`) and the Check page with its JSON-path locator and broken examples.
 - `create-app` tasks 3–12: planner, CLI, folder-based codegen discovery, the generalised lint rule, the quiz-sprint app, the shared-foundation test and the EXTENDING.md section.
 - The `activity-author` Kiro agent config (`.kiro/agents/activity-author.json`). A trial in Kiro is pending. A Claude Code sub-agent tried the instructions and produced the photosynthesis lesson, which passed validation and was fact-checked by hand.
-- The DREAME landing site (`apps/site`) and the shared visual redesign.
+- The DREAME landing site (`apps/site`), its interactive factory rebuild, and the shared visual redesign.
 - This README, ROADMAP.md, ASSETS.md and the later KIRO_LOG entries.
 
 ## Licence
