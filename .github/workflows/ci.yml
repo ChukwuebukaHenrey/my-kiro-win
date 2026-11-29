@@ -20,3 +20,5 @@ jobs:
       - run: pnpm check
       - run: pnpm --filter @dreame/shop-challenge build
       - run: pnpm --filter @dreame/practice-path build
+      - run: pnpm --filter @dreame/quiz-sprint build
+      - run: pnpm --filter @dreame/site build
