@@ -6,6 +6,7 @@ import type { ValidManifest } from '@dreame/schema';
 import type { RenderRegistry } from '../render.ts';
 import { playerReducer, type PlayerEvent, type PlayerState } from '../player-state.ts';
 import { NodeRenderer } from './NodeRenderer.tsx';
+import { stepProgress } from '../progress.ts';
 
 export interface ActivityPlayerProps {
   readonly profile: Profile;
@@ -17,6 +18,8 @@ export interface ActivityPlayerProps {
   readonly now?: () => number;
   /** Called once per mount when the attempt status leaves `playing`, with the attempt state at that point. */
   readonly onFinish?: (attempt: AttemptState) => void;
+  /** Called after every accepted step (and once on mount) with the current attempt state. */
+  readonly onStep?: (attempt: AttemptState) => void;
 }
 
 /** Player state plus whether the latest response was rejected, so the message clears on the next accepted step. */
@@ -36,8 +39,10 @@ function step(rt: Runtime, view: PlayerView, event: PlayerEvent): PlayerView {
  * Focus moves to the new node's first `h2`, or to the container, only when the node changes after
  * the first render, so an embedded player does not take focus on load.
  */
-export function ActivityPlayer({ profile, manifest, seed, views, now = Date.now, onFinish }: ActivityPlayerProps): ReactNode {
+export function ActivityPlayer({ profile, manifest, seed, views, now = Date.now, onFinish, onStep }: ActivityPlayerProps): ReactNode {
   const rt = useMemo(() => createRuntime(profile, manifest), [profile, manifest]);
+  // Longest remaining path per node, memoised per runtime, for the progress bar.
+  const longest = useMemo(() => new Map<string, number>(), [rt]);
   const [view, dispatch] = useReducer(
     (current: PlayerView, event: PlayerEvent): PlayerView => step(rt, current, event),
     undefined,
@@ -59,6 +64,14 @@ export function ActivityPlayer({ profile, manifest, seed, views, now = Date.now,
   useEffect(() => {
     onFinishRef.current = onFinish;
   });
+
+  const onStepRef = useRef(onStep);
+  useEffect(() => {
+    onStepRef.current = onStep;
+  });
+  useEffect(() => {
+    onStepRef.current?.(attempt);
+  }, [attempt]);
 
   useEffect(() => {
     if (attempt.status === 'playing' || finishReported.current) return;
@@ -93,8 +106,21 @@ export function ActivityPlayer({ profile, manifest, seed, views, now = Date.now,
     dispatch({ type: 'respond', response, at: now() });
   };
 
+  const progress = stepProgress(rt, attempt.path.length, currentNodeId, longest);
+
   return (
     <section className="dr-player" data-node-id={currentNodeId} tabIndex={-1} ref={containerRef}>
+      <div className="dr-progress-row">
+        <progress
+          className="dr-progress"
+          max={progress.total}
+          value={progress.step}
+          aria-label={`Step ${progress.step} of ${progress.total}`}
+        />
+        <span className="dr-step" aria-hidden="true">
+          {progress.step}/{progress.total}
+        </span>
+      </div>
       {attempt.status === 'limit_reached' && (
         <p className="dr-notice" role="status">
           This activity stopped because it reached its step limit.

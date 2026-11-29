@@ -37,9 +37,9 @@ async function playDemo(): Promise<void> {
   const user = userEvent.setup();
   await user.click(screen.getByRole('button', { name: 'Start' }));
   await user.click(screen.getByRole('radio', { name: 'Tired and a bit foggy' }));
-  await user.click(screen.getByRole('button', { name: 'Submit' }));
+  await user.click(screen.getByRole('button', { name: 'Next' }));
   await user.click(screen.getByRole('radio', { name: 'About 30 minutes' }));
-  await user.click(screen.getByRole('button', { name: 'Submit' }));
+  await user.click(screen.getByRole('button', { name: 'Next' }));
 }
 
 describe('ActivityPlayer onFinish', () => {
@@ -50,7 +50,7 @@ describe('ActivityPlayer onFinish', () => {
     expect(onFinish).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Start' }));
     await user.click(screen.getByRole('radio', { name: 'Tired and a bit foggy' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(onFinish).not.toHaveBeenCalled();
   });
 
@@ -129,7 +129,7 @@ describe('ActivityPlayer onFinish', () => {
     await user.click(screen.getByRole('button', { name: 'Continue' }));
     expect(onFinish).not.toHaveBeenCalled();
     await user.click(screen.getByRole('radio', { name: 'Option A' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(finishedAttempt(onFinish).status).toBe('limit_reached');
   });
 

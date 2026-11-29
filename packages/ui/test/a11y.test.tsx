@@ -60,7 +60,7 @@ describe('axe check (WCAG 2.x A and AA, color-contrast disabled)', () => {
     const { container } = render(<ChoiceNodeView cfg={cfg} onRespond={() => {}} nodeState={undefined} />);
     expect(await violations(container)).toEqual([]);
 
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('alert')).toBeDefined();
     expect(await violations(container)).toEqual([]);
   });
@@ -95,9 +95,9 @@ describe('axe check (WCAG 2.x A and AA, color-contrast disabled)', () => {
     expect(await violations(container)).toEqual([]);
 
     await user.click(screen.getByRole('radio', { name: 'Tired and a bit foggy' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     await user.click(screen.getByRole('radio', { name: 'About 30 minutes' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('heading', { level: 2, name: 'Take a proper rest' })).toBeDefined();
     expect(await violations(container)).toEqual([]);
   });

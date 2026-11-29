@@ -7,12 +7,37 @@ import { DEMOS } from '../demos.ts';
 export function LandingView(): ReactNode {
   return (
     <section className="dr-node shop-landing">
-      <p className="shop-eyebrow">A game for small online shops</p>
-      <h1 className="dr-heading">Shop Challenge</h1>
-      <p className="dr-body shop-lead">
-        A bundle-builder game for small online sellers, such as Instagram and WhatsApp shops: players pick products
-        within a budget and end at the seller's link.
-      </p>
+      <div className="shop-hero">
+        <div className="shop-hero-text">
+          <p className="shop-eyebrow">A game for small online shops</p>
+          <h1 className="dr-heading">Shop Challenge</h1>
+          <p className="dr-body shop-lead">
+            A bundle-builder game for small online sellers, such as Instagram and WhatsApp shops: players pick products
+            within a budget and end at the seller's link.
+          </p>
+          {DEMOS[0] === undefined ? null : (
+            <Link className="dr-button dr-button-primary shop-hero-cta" to={`/play/demo/${DEMOS[0].id}`}>
+              Play the demo
+            </Link>
+          )}
+        </div>
+        {/* A static preview of the game; decorative, so it is hidden from assistive technology. */}
+        <div className="shop-hero-art" aria-hidden="true">
+          <div className="shop-art-card">
+            <span className="shop-art-title">Build a gift bundle</span>
+            <span className="shop-art-grid">
+              <span className="shop-art-tile shop-art-picked">🕯️</span>
+              <span className="shop-art-tile">🍫</span>
+              <span className="shop-art-tile shop-art-picked">🌸</span>
+              <span className="shop-art-tile">☕</span>
+            </span>
+            <span className="shop-art-meter">
+              <span className="shop-art-meter-fill" />
+            </span>
+            <span className="shop-art-total">$41 of $50 · Under budget</span>
+          </div>
+        </div>
+      </div>
       <ul className="shop-demos">
         {DEMOS.map((demo) => (
           <li key={demo.id}>

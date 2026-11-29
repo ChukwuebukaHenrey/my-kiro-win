@@ -6,7 +6,7 @@ DREAME is under the MIT License (`LICENSE`).
 
 ## Images, icons, fonts and sound
 
-- **Images:** none. The repository has no image, icon, SVG or favicon files outside `node_modules`.
+- **Images:** none apart from the DREAME logo. The logo is the builder's own design; the landing site (`apps/site`) draws it as inline SVG and as `apps/site/public/favicon.svg`.
 - **Brand marks:** the headers show the emoji ✏️ (Practice Path) and 🛍️ (Shop Challenge) as text, marked `aria-hidden`. They are drawn by the visitor's own system emoji font; no emoji image is shipped.
 - **Fonts:** none shipped. The theme uses the system font stack `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. The Check page editor uses the system monospace font stack.
 - **Sound and video:** none.

@@ -186,7 +186,7 @@ describe('app axe check (WCAG 2.x A and AA, color-contrast disabled)', () => {
     expect(await violations(container)).toEqual([]);
 
     await user.click(screen.getByRole('radio', { name: 'A birthday' }));
-    await user.click(screen.getByRole('button', { name: 'Submit' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(nodeId()).toBe('pick');
     expect(await violations(container)).toEqual([]);
 

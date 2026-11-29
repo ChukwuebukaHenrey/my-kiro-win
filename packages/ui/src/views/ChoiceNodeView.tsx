@@ -79,7 +79,7 @@ export function ChoiceNodeView({
         </p>
       )}
       <button type="submit" className="dr-button dr-button-primary">
-        Submit
+        Next
       </button>
     </form>
   );

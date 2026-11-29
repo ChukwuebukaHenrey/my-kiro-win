@@ -147,7 +147,7 @@ function submitResponses(
     const radio = [...container.querySelectorAll<HTMLInputElement>('input[type="radio"]')].find((r) => r.value === wanted);
     if (radio === undefined) throw new Error(`No radio has the value "${wanted}".`);
     const button = container.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (button === null || button.textContent !== 'Submit') throw new Error('No submit button labelled "Submit".');
+    if (button === null || button.textContent !== 'Next') throw new Error('No submit button labelled "Next".');
     fireEvent.click(radio);
     expect(radio.checked).toBe(true);
     for (const attempt of attempts) {
