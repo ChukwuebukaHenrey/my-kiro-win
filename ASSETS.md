@@ -6,7 +6,7 @@ DREAME is under the MIT License (`LICENSE`).
 
 ## Images, icons, fonts and sound
 
-- **Images:** none apart from the DREAME logo. The logo is the builder's own design; the landing site (`apps/site`) draws it as inline SVG and as `apps/site/public/favicon.svg`.
+- **Images:** the DREAME logo is the builder's own design; the landing site (`apps/site`) draws it as inline SVG and as `apps/site/public/favicon.svg`. The landing site's illustrations (`apps/site/public/assets/`, 37 WebP files) come from the builder's asset pack of AI-generated visual concepts (retro factory props, pixel sprites); they were cleaned and converted with `apps/site/scripts/prep_assets.py` (see `apps/site/DESIGN.md`). They show no third-party brand, logo or character. The film grain tile is generated noise. The three apps use no images.
 - **Brand marks:** the headers show the emoji ✏️ (Practice Path) and 🛍️ (Shop Challenge) as text, marked `aria-hidden`. They are drawn by the visitor's own system emoji font; no emoji image is shipped.
 - **Fonts:** none shipped. The theme uses the system font stack `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. The Check page editor uses the system monospace font stack.
 - **Sound and video:** none.
