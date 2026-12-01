@@ -12,15 +12,15 @@ export interface PlayerState {
   readonly lastRejection: ActionRejection | null;
 }
 
-export type PlayerEvent = { readonly type: 'respond'; readonly response: unknown; readonly at: number };
+export type PlayerEvent = { readonly type: 'respond'; readonly nodeId: Action['nodeId']; readonly response: unknown; readonly at: number };
 
 /**
- * Applies one player event. The response is checked against the current node with `checkAction`;
+ * Applies one player event. The originating node and response are checked against the current node with `checkAction`;
  * an accepted response is passed to `reduce` with `{ now: event.at }`. A rejected response leaves
  * the attempt unchanged, increments `rejections` and records the rejection code.
  */
 export function playerReducer(rt: Runtime, ps: PlayerState, event: PlayerEvent): PlayerState {
-  const action: Action = { type: 'respond', nodeId: ps.attempt.currentNodeId, response: event.response };
+  const action: Action = { type: 'respond', nodeId: event.nodeId, response: event.response };
   const rejection = checkAction(rt, ps.attempt, action);
   if (rejection !== null) {
     return { ...ps, rejections: ps.rejections + 1, lastRejection: rejection };

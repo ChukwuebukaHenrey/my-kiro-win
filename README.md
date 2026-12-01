@@ -96,6 +96,8 @@ This project was built for a Kiro hackathon. Commit hashes below are on `main`.
 - The DREAME landing site (`apps/site`), its interactive factory rebuild, and the shared visual redesign.
 - This README, ROADMAP.md, ASSETS.md and the later KIRO_LOG entries.
 
+ChatGPT assisted with the audit on the audit-improvements branch, which addressed stale player responses and automated manifest discovery in the test suite.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

@@ -103,7 +103,7 @@ export function ActivityPlayer({ profile, manifest, seed, views, now = Date.now,
     ? attempt.nodeState[currentNodeId]
     : undefined;
   const onRespond = (response: unknown): void => {
-    dispatch({ type: 'respond', response, at: now() });
+    dispatch({ type: 'respond', nodeId: currentNodeId, response, at: now() });
   };
 
   const progress = stepProgress(rt, attempt.path.length, currentNodeId, longest);

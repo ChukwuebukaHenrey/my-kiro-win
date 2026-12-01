@@ -252,14 +252,12 @@ describe('run (validate CLI core)', () => {
       expect(run([`${ROOT}activities/*.json`], io)).toBe(0);
       expect(io.stderr).toEqual([]);
       const statusLines = io.stdout.filter((l) => /^(PASS|FAIL) /.test(l));
-      expect(statusLines).toEqual([
-        `PASS ${ROOT}activities/core-demo-study-break.json`,
-        `PASS ${ROOT}activities/practice-fractions.json`,
-        `PASS ${ROOT}activities/practice-photosynthesis.json`,
-        `PASS ${ROOT}activities/quiz-sprint-sample.json`,
-        `PASS ${ROOT}activities/shop-gift-bundle.json`,
-        `PASS ${ROOT}activities/site-coin-run.json`,
-      ]);
+      const expected = readdirSync(`${ROOT}activities`, { withFileTypes: true })
+        .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+        .map((entry) => `PASS ${ROOT}activities/${entry.name}`)
+        .sort();
+      expect(expected.length).toBeGreaterThan(0);
+      expect(statusLines.slice().sort()).toEqual(expected);
       expect(io.stdout.join('\n')).not.toContain('fixtures');
     });
 
