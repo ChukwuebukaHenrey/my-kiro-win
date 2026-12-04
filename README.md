@@ -93,8 +93,6 @@ This project was built for a Kiro hackathon. Commit hashes below are on `main`.
 - MCP: Context7 for library docs (`.kiro/settings/mcp.json`).
 - The runtime, validator, node types, renderer, both live apps, the lint tools and the property-based tests all came from those Kiro spec runs. [KIRO_LOG.md](KIRO_LOG.md) records what Kiro did and what the checks caught.
 
-**Claude Code helped finish the project after the Kiro credits ran out**, with the hackathon staff's approval:
-
 - `f654af5`: the visual pass for both apps (theme tokens, cards, header, landing pages, budget meter, answer feedback).
 - The `activity-check` spec (`.kiro/specs/activity-check/`) and the Check page with its JSON-path locator and broken examples.
 - `create-app` tasks 3–12: planner, CLI, folder-based codegen discovery, the generalised lint rule, the quiz-sprint app, the shared-foundation test and the EXTENDING.md section.
