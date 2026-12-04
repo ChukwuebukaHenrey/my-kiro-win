@@ -79,7 +79,7 @@ activities/      demo manifests; fixtures/ holds manifests that are broken on pu
 - Adding an app: `pnpm create-app quiz-sprint` wrote 22 files (670 lines) in 1.4 s; see [KIRO_LOG.md](KIRO_LOG.md) for the hand edits that followed. A shared-foundation test checks that every app uses the same core node-type objects, the same core views and the same reducer results.
 - Extending: [EXTENDING.md](EXTENDING.md). Planned work: [ROADMAP.md](ROADMAP.md). Third-party licences: [ASSETS.md](ASSETS.md).
 
-![DREAME ENGINE Screenshot](fif.gif)
+![DREAME ENGINE Screenshot](fif.GIF)
 
 ## How Kiro was used
 
