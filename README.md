@@ -2,6 +2,8 @@
 
 A small, open-source toolkit for structured playable activities (quizzes, practice lessons, product pickers), defined as JSON manifests, checked by a validator before playback, and played by a pure runtime with an accessible React renderer. Built for Kiroween 2026 (Skeleton Crew).
 
+![DREAME Screenshot](Retro-Industria-Arcade-Toolkit.png)
+
 **Live apps** (no sign-up, no tracking):
 
 - **DREAME site**, the landing page: what the toolkit is, how it works, and links to both apps. https://dreame-three.vercel.app/
@@ -51,6 +53,8 @@ flowchart LR
   UI --> A3["apps/quiz-sprint"]
 ```
 
+![DREAME Architecture](dreame-architecture.png)
+
 - **Manifests** are JSON: nodes, edges with conditions, variables, limits. The node graph must be acyclic; retries and review rounds are runtime policy, not back-edges.
 - **Validator** (`packages/schema`): TypeBox schemas compiled ahead of time with Ajv standalone code (no Ajv in the browser), then graph and semantic stages. Every diagnostic has a stage, a code, a JSON Pointer path and a plain-language message.
 - **Runtime** (`packages/runtime`): a pure reducer `(state, action) → state`. Time and randomness come only from its inputs, so the same seed and actions give the same result.
@@ -74,6 +78,8 @@ activities/      demo manifests; fixtures/ holds manifests that are broken on pu
 - JS budget per app: 150 KB gzip, checked by each app's build. Practice Path 139,044 bytes; Shop Challenge 132,331; quiz-sprint 123,666.
 - Adding an app: `pnpm create-app quiz-sprint` wrote 22 files (670 lines) in 1.4 s; see [KIRO_LOG.md](KIRO_LOG.md) for the hand edits that followed. A shared-foundation test checks that every app uses the same core node-type objects, the same core views and the same reducer results.
 - Extending: [EXTENDING.md](EXTENDING.md). Planned work: [ROADMAP.md](ROADMAP.md). Third-party licences: [ASSETS.md](ASSETS.md).
+
+![DREAME ENGINE Screenshot](fif.png)
 
 ## How Kiro was used
 
