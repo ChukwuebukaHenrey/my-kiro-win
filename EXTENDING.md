@@ -56,7 +56,7 @@ Run `pnpm create-app <name>` from the repository root. It writes a Vite + React 
 
 The name must match `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`, be 2 to 31 characters long, and not be `core`, an existing app (`shop-challenge`, `practice-path`) or a workspace package name (`node-types`, `runtime`, `schema`, `storage`, `ui`, `link`, `lint`, `validate`, `create-app`).
 
-`pnpm codegen` and the lint rules find the new app by its folder. Three shared files still name each app, so the Scaffold prints the exact lines to add. For `pnpm create-app quiz-sprint` it prints:
+`pnpm codegen` and the lint rules find the new app by its folder. Three shared files still name each app, so the Scaffold prints the exact lines to add. The CLI manifest test discovers top-level activity JSON files automatically; no additional expected-list edit is required. For `pnpm create-app quiz-sprint` it prints:
 
 ```text
 1. In tools/validate/package.json "dependencies", add: "@dreame/quiz-sprint": "workspace:*",

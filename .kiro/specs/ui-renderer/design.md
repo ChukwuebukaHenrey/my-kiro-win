@@ -441,8 +441,8 @@ export interface ActivityPlayerProps {
 
 - `rt = useMemo(() => createRuntime(profile, manifest), [profile, manifest])`.
 - State is `useReducer` over the pure `playerReducer` in `player-state.ts`, initialised with `createAttempt(rt, seed, { now: now() })` (Requirement 13.1). To play a different manifest or seed, the app remounts the player with a new `key`.
-- `onRespond(response)` dispatches `{ type: 'respond', response, at: now() }`. The time is read in the event handler, so the reducer stays pure.
-- `playerReducer(rt, ps, event)` builds `{ type: 'respond', nodeId: ps.attempt.currentNodeId, response }`, calls `checkAction`, and on `null` returns `{ ...ps, attempt: reduce(rt, ps.attempt, action, { now: event.at }) }` (Requirement 13.2). On a rejection it returns `{ ...ps, rejections: ps.rejections + 1, lastRejection: code }` with the attempt unchanged.
+- `onRespond(response)` dispatches `{ type: 'respond', nodeId: currentNodeId, response, at: now() }`. The time is read in the event handler, so the reducer stays pure.
+- `playerReducer(rt, ps, event)` builds `{ type: 'respond', nodeId: event.nodeId, response }`, calls `checkAction`, and on `null` returns `{ ...ps, attempt: reduce(rt, ps.attempt, action, { now: event.at }) }` (Requirement 13.2). On a rejection it returns `{ ...ps, rejections: ps.rejections + 1, lastRejection: code }` with the attempt unchanged.
 - The player renders `<section className="dr-player" data-node-id={currentNodeId} tabIndex={-1} ref={containerRef}>` around `NodeRenderer`, with `viewKey` `${currentNodeId}#${rejections}`. A rejection therefore remounts the view and clears its once-only flag, and the player shows `<p className="dr-error" role="alert">That answer was not accepted. Please try again.</p>`.
 - `status === 'finished'`: the current node is the reached outcome and is displayed as usual (Requirement 13.3).
 - `status === 'limit_reached'`: the current node is `fallbackOutcomeId`; above it the player shows `<p className="dr-notice" role="status">This activity stopped because it reached its step limit.</p>` (Requirement 13.4).
@@ -698,7 +698,7 @@ It also checks matcher examples: H1 matches `activities/new.json` and `C:\Users\
 | `RenderRegistry` | `get(type)`, `types()` | `Map`-backed |
 | `ChoiceNodeState` | `{ order: string[] }` | written by `choiceNodeType.enter` when `shuffle` is `true`; read only through `orderedOptions` |
 | `PlayerState` | `attempt: AttemptState`, `rejections: number`, `lastRejection: ActionRejection \| null` | plain JSON plus counters |
-| `PlayerEvent` | `{ type: 'respond'; response: unknown; at: number }` | `at` read in the event handler |
+| `PlayerEvent` | `{ type: 'respond'; nodeId: NodeId; response: unknown; at: number }` | `at` read in the event handler |
 | `LinkDescription` | `{ safe: true; host: string } \| { safe: false }` | from `describeLink` |
 
 ### Theme tokens
